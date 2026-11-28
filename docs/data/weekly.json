@@ -1,6 +1,29 @@
 {
  "reports": [
   {
+   "week_start": "2026-11-23",
+   "week_end": "2026-11-27",
+   "generated_utc": "2026-11-28T16:04+00:00",
+   "text": "Stocks bounced back this week. The S&P 500 fund (SPY) gained 5.0% after a rough patch, even though the Fed raised interest rates and new tariffs added worry. Tech still looks shaky. One week is far too short to judge skill, so treat everything below as a snapshot.\n\nThe Bargain Hunter did best, up 8.0%, and its \"fixed\" twin gained 6.8%. Both beat SPY and the random-picking Monkey (5.2%). They sold GOOGL and BA after holding them 20 days, and the twin also bought gold (GLD) because it looked beaten down. Since the start, the Bargain Hunter is up 1.9% against SPY's -5.7% over the same days. The weakest week was the Day Trader at 0.6%. It made 26 trades, lost money on its stop-outs, and ended the week fully in cash. The AI Learner (1.0%) and Volatility Protected (1.0%) also lagged. The AI Learner sold ABT and NFLX at losses and kept 18% in cash.\n\nThe Trend Follower did nothing this week, because its rules gave no signal, and it gained 1.9%. Its fixed twin made one sale, XOM, after a trend signal turned down. Behind the Monkey's good week is plain luck: random picks beat most of the clever agents. Nearly all agents are still ahead of SPY since the start, though the Trend Follower trails the all-markets yardstick slightly (-0.8% against -0.2%).\n\nThe News Analyst and its stronger Opus twin ended close: +1.4% against +2.0%. The News Analyst keeps 45% in cash. It sold MSFT on bad news, then bought it back the same day after strong results. Opus held about 20% in cash. It said it would keep positions to save trading costs, yet made six trades, including buying and selling QQQ and MRK within a day or two. Since the start, the News Analyst is at 0.0% against SPY's -5.7%, and Opus is at -0.3% against SPY's -5.2%.\n\nThe lesson: cash feels safe, but in a sharp rebound it sits out the gains. The agents holding the most cash, like the News Analyst, gained least this week, and lots of trading didn't help the Day Trader either.",
+   "model": "claude-sonnet-5-5",
+   "usage": {
+    "input_tokens": 11154,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 0
+    },
+    "output_tokens": 2122,
+    "output_tokens_details": {
+     "thinking_tokens": 1379
+    },
+    "service_tier": "standard",
+    "inference_geo": "global",
+    "speed": "standard"
+   }
+  },
+  {
    "week_start": "2026-11-16",
    "week_end": "2026-11-20",
    "generated_utc": "2026-11-21T15:13+00:00",
