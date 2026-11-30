@@ -108,10 +108,37 @@ class SimulatedBroker(BaseBroker):
 
         fills = []
         for order in eligible:
+            price = self.market.open_panel.at[date, order.ticker]
+            fx = self.market.fx_rate(order.ticker, date, "Open")
+            if self.waits_for_sale(order, price, fx):
+                self.pending.append(order)
+                continue
             fill = self._execute(order, date)
             if fill is not None:
                 fills.append(fill)
         return fills
+
+    def waits_for_sale(self, order: Order, price: float, fx: float) -> bool:
+        """Whether a buy should wait for a sale whose market is closed today.
+
+        An agent counts the money from the day's sales when it sizes the
+        day's buys. When a sale's market has a holiday (New York on
+        Thanksgiving) and the buy's market is open, the buy would otherwise
+        be tried without that money and turned down for lack of cash
+        (seen on 26 Nov 2026). It waits for the next open instead, like
+        the sale, when the cash now cannot pay for all of it and a sale
+        decided on the same evening or before is still waiting.
+        """
+        if order.side != "BUY" or order.kind != "open":
+            return False
+        if not any(o.side == "SELL" and o.kind == "open"
+                   and o.created <= order.created for o in self.pending):
+            return False
+        if not (math.isfinite(price) and math.isfinite(fx)):
+            return False
+        currency = self.market.currencies[order.ticker]
+        return (self.portfolio.max_affordable_qty(price, fx, currency)
+                < order.quantity)
 
     def process_close(self, date: pd.Timestamp) -> list[TradeRecord]:
         """Fill the orders placed for the close of ``date`` at that day's

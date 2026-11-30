@@ -18,7 +18,7 @@ import daily_run
 from data_manager import (MarketData, SyntheticProvider, clean_bars,
                           load_market_data)
 from engine import metrics
-from engine.broker import Order, SimulatedBroker
+from engine.broker import MAX_WAIT_DAYS, Order, SimulatedBroker
 from engine.portfolio import CostModel, InsufficientFundsError, Portfolio
 from daily_run import advance, last_completed_session
 from engine.simulator import Simulator, build_accounts
@@ -224,6 +224,80 @@ class BrokerTest(unittest.TestCase):
         self.assertEqual([f.ticker for f in fills], ["QQQ"])
         self.assertEqual([(o.ticker, why) for o, why in broker.rejected],
                          [("SPY", "expired")])
+
+
+class HolidaySaleTest(unittest.TestCase):
+    """A buy paid for by a sale in a market that has a holiday the next day
+    (seen on Thanksgiving, 26 Nov 2026: a US sale waited, the Paris buy it
+    paid for was turned down for lack of cash)."""
+
+    def setUp(self):
+        self.market = synthetic_market(days=60)
+        cal = self.market.calendar
+        self.d0, self.d1, self.d2 = cal[-4], cal[-3], cal[-2]
+        # New York closed on d1, Europe open.
+        self.market.open_panel.loc[self.d1, "SPY"] = math.nan
+        self.pf = Portfolio("t", 50_000)
+        self.pf.buy(self.d0, "SPY", "USD", 80, 400.0, 0.9)   # ~28,800 CHF
+        self.broker = SimulatedBroker(self.pf, self.market)
+
+    def big_buy(self, ticker="NOVN.SW"):
+        """A buy the cash can only pay for with the sale's money."""
+        unit = self.pf.costs.buy_price_chf(
+            self.market.open_panel.at[self.d1, ticker],
+            self.market.fx_rate(ticker, self.d1, "Open"),
+            self.market.currencies[ticker])
+        return int((self.pf.cash + 20_000) // unit)
+
+    def test_the_buy_waits_for_the_sale(self):
+        qty = self.big_buy()
+        self.broker.submit(Order("SPY", "SELL", 80, self.d0))
+        self.broker.submit(Order("NOVN.SW", "BUY", qty, self.d0))
+        self.assertEqual(self.broker.process(self.d1), [])
+        self.assertEqual(self.broker.rejected, [])
+        self.assertEqual(sorted(o.ticker for o in self.broker.pending),
+                         ["NOVN.SW", "SPY"])
+        fills = self.broker.process(self.d2)
+        self.assertEqual([(f.ticker, f.side, f.quantity) for f in fills],
+                         [("SPY", "SELL", 80), ("NOVN.SW", "BUY", qty)])
+        self.assertEqual(fills[1].date, self.d2)
+        self.assertEqual(fills[1].market_price,
+                         self.market.open_panel.at[self.d2, "NOVN.SW"])
+        self.assertGreaterEqual(self.pf.cash, 0)
+        self.assertEqual(self.broker.rejected, [])
+
+    def test_a_buy_the_cash_pays_for_fills_at_once(self):
+        self.broker.submit(Order("SPY", "SELL", 80, self.d0))
+        self.broker.submit(Order("NOVN.SW", "BUY", 10, self.d0))
+        [fill] = self.broker.process(self.d1)
+        self.assertEqual((fill.ticker, fill.quantity), ("NOVN.SW", 10))
+        self.assertEqual([o.ticker for o in self.broker.pending], ["SPY"])
+
+    def test_without_a_waiting_sale_it_is_cut_to_the_cash_as_before(self):
+        qty = self.big_buy()
+        self.broker.submit(Order("NOVN.SW", "BUY", qty, self.d0))
+        [fill] = self.broker.process(self.d1)
+        self.assertLess(fill.quantity, qty)
+        self.assertEqual(self.broker.pending, [])
+
+    def test_a_sale_decided_later_does_not_hold_it(self):
+        # That sale's money was not part of the plan the buy came from.
+        qty = self.big_buy()
+        self.broker.submit(Order("NOVN.SW", "BUY", qty, self.d0))
+        self.broker.submit(Order("SPY", "SELL", 80,
+                                 self.d0 + pd.Timedelta(days=1)))
+        [fill] = self.broker.process(self.d1)
+        self.assertEqual(fill.ticker, "NOVN.SW")
+        self.assertLess(fill.quantity, qty)
+
+    def test_it_still_expires_after_a_week(self):
+        qty = self.big_buy()
+        old = self.d1 - pd.Timedelta(days=MAX_WAIT_DAYS + 1)
+        self.broker.submit(Order("SPY", "SELL", 80, self.d0))
+        self.broker.submit(Order("NOVN.SW", "BUY", qty, old))
+        self.broker.process(self.d1)
+        self.assertIn(("NOVN.SW", "expired"),
+                      [(o.ticker, why) for o, why in self.broker.rejected])
 
 
 class CloseOrderTest(unittest.TestCase):

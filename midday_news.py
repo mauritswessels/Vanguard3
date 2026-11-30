@@ -170,8 +170,11 @@ def midday_check(sim: Simulator, now: pd.Timestamp, quotes: dict,
                  key=lambda o: o.side != "SELL")
     broker.pending = [o for o in broker.pending if not opened(o.ticker)]
     for o in due:
-        f = broker.fill_at(o, day, quotes[o.ticker]["open"],
-                           fx_morning(o.ticker))
+        price, rate = quotes[o.ticker]["open"], fx_morning(o.ticker)
+        if broker.waits_for_sale(o, price, rate):
+            broker.pending.append(o)      # its sale's market is closed today
+            continue
+        f = broker.fill_at(o, day, price, rate)
         if f is not None:
             fills.append(f)
     opening = list(fills)

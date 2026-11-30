@@ -154,6 +154,34 @@ class MiddayTest(unittest.TestCase):
         self.assertIn("overloaded", out["status"])
         self.assertTrue(acc.agent.status.startswith("Decided"))
 
+    def test_a_buy_paid_for_by_a_sale_in_a_closed_market_waits(self):
+        """New York closed (Thanksgiving), Zurich open: last evening's
+        Swiss buy needs the money of a US sale that cannot happen today,
+        so it waits with the sale instead of failing for lack of cash."""
+        from engine.broker import Order
+        notes = []
+        sim = self.evening_sim(notes)
+        acc = sim.accounts[0]
+        pf = acc.portfolio
+        pf.buy(self.evening, "QQQ", "USD", 60, 400.0, 0.8)
+        price = self.quotes()["NOVN.SW"]["open"]
+        qty = int((pf.cash + 15_000) // (price * 1.001))
+        acc.broker.pending = [Order("QQQ", "SELL", 60, self.evening),
+                              Order("NOVN.SW", "BUY", qty, self.evening)]
+        acc.broker.rejected.clear()
+        quotes = {"NOVN.SW": self.quotes()["NOVN.SW"]}   # New York closed
+        def no_new_decision(*a, **k):        # keeps last evening's plan
+            raise RuntimeError("overloaded")
+        acc.agent.decide = no_new_decision
+        out = midday_check(sim, self.now(), quotes, {"USD": 0.8})
+        self.assertEqual(out["opening_fills"], 0)
+        self.assertNotIn("insufficient cash",
+                         [why for _, why in acc.broker.rejected])
+        self.assertIn(("NOVN.SW", "BUY", qty),
+                      [(o.ticker, o.side, o.quantity)
+                       for o in acc.broker.pending])
+        self.assertNotIn("NOVN.SW", pf.positions)
+
     def test_a_split_like_jump_is_left_for_the_evening(self):
         """A price a quarter of last night's is most likely a 4-for-1
         split: the evening run restates the holdings first."""
