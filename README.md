@@ -743,8 +743,13 @@ emits the same `V3.EVENTS`. The UI and the 3D view need no changes.
 
 Agents decide after the close of day *t* using data up to *t*. Orders fill
 at the **open of day t+1** with 5 bp adverse slippage, a 2 bp CHF/USD
-conversion spread and a flat 2 CHF commission. Buys are scaled down to
-available cash; cash can never go negative. Positions are marked at the
+conversion spread and a flat 2 CHF commission. Sells fill first, so their
+money pays for the same morning's buys. Buys are scaled down to available
+cash; cash can never go negative. An order for a market that is closed
+that day (a holiday there) waits for its next open. So does a buy that
+needs the money of a sale still waiting that way (a European buy paid for
+by a US sale on Thanksgiving): it fills with the sale, instead of failing
+for lack of cash. Positions are marked at the
 close in CHF using the daily USDCHF rate. There are two exceptions. The
 midday check's market-on-close orders (see the News Analyst above) fill at
 the close of the day they were placed, with the same costs, just before
