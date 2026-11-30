@@ -204,43 +204,16 @@
    47.48
   ]
  },
- "held": {
-  "BA": {
-   "quantity": 139,
-   "entry": 168.91,
-   "stop": 167.49,
-   "target": 171.75,
-   "time": "10:55"
-  },
-  "NFLX": {
-   "quantity": 385,
-   "entry": 60.96,
-   "stop": 60.2963,
-   "target": 62.2875,
-   "time": "10:55"
-  },
-  "CAT": {
-   "quantity": 40,
-   "entry": 581.5,
-   "stop": 575.45,
-   "target": 593.6,
-   "time": "11:15"
-  },
-  "MRK": {
-   "quantity": 165,
-   "entry": 142.03,
-   "stop": 140.585,
-   "target": 144.92,
-   "time": "11:15"
-  }
- },
+ "held": {},
  "traded": [
   "BA",
   "NFLX",
   "CAT",
-  "MRK"
+  "MRK",
+  "INTC",
+  "NVDA"
  ],
- "realized_chf": 0.0,
+ "realized_chf": 297.0430445328748,
  "fills": [
   {
    "time": "10:55",
@@ -321,10 +294,122 @@
     "spy_move": 0.00593,
     "lead_on_spy": -0.00091
    }
+  },
+  {
+   "time": "14:40",
+   "ticker": "CAT",
+   "side": "SELL",
+   "quantity": 40,
+   "price": 575.43,
+   "fx": 0.8413599729537964,
+   "reason": "Stop: fell to 575.43, at or under the stop at 575.45 (the middle of the opening range)",
+   "live": true,
+   "pnl_chf": -266.03,
+   "check": "Bought at 581.50 (11:15); stop 575.45, target 593.60; now 575.43"
+  },
+  {
+   "time": "14:40",
+   "ticker": "INTC",
+   "side": "BUY",
+   "quantity": 398,
+   "price": 59.03,
+   "fx": 0.8413599729537964,
+   "reason": "Breakout: 59.03 is above the opening range (57.52 to 58.95), the share is up +2.8% on the day and SPY is above its open",
+   "check": "Opening range 57.52 to 58.95; price 59.03 at 14:40 New York; stop 58.23, target 60.62",
+   "live": true,
+   "details": {
+    "range_low": 57.52,
+    "range_high": 58.945,
+    "stop": 58.2325,
+    "target": 60.625,
+    "day_move": 0.0284,
+    "spy_move": 0.00671,
+    "lead_on_spy": 0.02168
+   }
+  },
+  {
+   "time": "14:50",
+   "ticker": "BA",
+   "side": "SELL",
+   "quantity": 139,
+   "price": 171.76,
+   "fx": 0.841189980506897,
+   "reason": "Target: rose to 171.76, at or over the target at 171.75 (twice the risk taken)",
+   "live": true,
+   "pnl_chf": 301.59,
+   "check": "Bought at 168.91 (10:55); stop 167.49, target 171.75; now 171.76"
+  },
+  {
+   "time": "14:50",
+   "ticker": "NVDA",
+   "side": "BUY",
+   "quantity": 155,
+   "price": 151.05,
+   "fx": 0.841189980506897,
+   "reason": "Breakout: 151.05 is above the opening range (146.88 to 150.34), the share is up +0.4% on the day and SPY is above its open",
+   "check": "Opening range 146.88 to 150.34; price 151.05 at 14:50 New York; stop 148.61, target 155.93",
+   "live": true,
+   "details": {
+    "range_low": 146.875,
+    "range_high": 150.340796,
+    "stop": 148.6079,
+    "target": 155.9342,
+    "day_move": 0.00372,
+    "spy_move": 0.00651,
+    "lead_on_spy": -0.00279
+   }
+  },
+  {
+   "time": "15:50",
+   "ticker": "INTC",
+   "side": "SELL",
+   "quantity": 398,
+   "price": 59.16,
+   "fx": 0.8413100242614746,
+   "reason": "Day's end: sold before the close, a day trader holds nothing overnight",
+   "live": true,
+   "pnl_chf": 10.65,
+   "check": "Bought at 59.03 (14:40); stop 58.23, target 60.62; now 59.16"
+  },
+  {
+   "time": "15:50",
+   "ticker": "MRK",
+   "side": "SELL",
+   "quantity": 165,
+   "price": 142.73,
+   "fx": 0.8413100242614746,
+   "reason": "Day's end: sold before the close, a day trader holds nothing overnight",
+   "live": true,
+   "pnl_chf": 33.61,
+   "check": "Bought at 142.03 (11:15); stop 140.59, target 144.92; now 142.73"
+  },
+  {
+   "time": "15:50",
+   "ticker": "NFLX",
+   "side": "SELL",
+   "quantity": 385,
+   "price": 61.76,
+   "fx": 0.8413100242614746,
+   "reason": "Day's end: sold before the close, a day trader holds nothing overnight",
+   "live": true,
+   "pnl_chf": 230.35,
+   "check": "Bought at 60.96 (10:55); stop 60.30, target 62.29; now 61.76"
+  },
+  {
+   "time": "15:50",
+   "ticker": "NVDA",
+   "side": "SELL",
+   "quantity": 155,
+   "price": 151.17,
+   "fx": 0.8413100242614746,
+   "reason": "Day's end: sold before the close, a day trader holds nothing overnight",
+   "live": true,
+   "pnl_chf": -13.13,
+   "check": "Bought at 151.05 (14:50); stop 148.61, target 155.93; now 151.17"
   }
  ],
- "checks": 34,
- "last_check": "2026-11-30T17:45:52.602246+00:00",
- "finished": false,
+ "checks": 71,
+ "last_check": "2026-11-30T20:50:52.701142+00:00",
+ "finished": true,
  "notes": []
 }
