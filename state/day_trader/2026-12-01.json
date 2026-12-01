@@ -1,0 +1,363 @@
+{
+ "day": "2026-12-01",
+ "equity": 99260.42,
+ "source": "live",
+ "ranges": {
+  "AAPL": [
+   348.45,
+   352.3075
+  ],
+  "MSFT": [
+   478.99,
+   485.885
+  ],
+  "NVDA": [
+   154.8375,
+   159.98
+  ],
+  "GOOGL": [
+   294.55,
+   299.32
+  ],
+  "AMZN": [
+   251.11,
+   257.5
+  ],
+  "META": [
+   631.79,
+   647.09
+  ],
+  "AVGO": [
+   329.76,
+   337.81
+  ],
+  "TSLA": [
+   413.13,
+   421.07
+  ],
+  "ORCL": [
+   109.03,
+   112.39
+  ],
+  "ADBE": [
+   221.725,
+   225.47
+  ],
+  "CRM": [
+   190.322,
+   194.4633
+  ],
+  "AMD": [
+   434.68,
+   451.2999
+  ],
+  "CSCO": [
+   98.75,
+   99.85
+  ],
+  "INTC": [
+   59.535,
+   61.01
+  ],
+  "QCOM": [
+   169.43,
+   172.125
+  ],
+  "TXN": [
+   287.695,
+   293.21
+  ],
+  "IBM": [
+   243.57,
+   246.22
+  ],
+  "NFLX": [
+   60.875,
+   61.599
+  ],
+  "DIS": [
+   128.03,
+   129.135
+  ],
+  "BRK-B": [
+   574.045,
+   577.73
+  ],
+  "JPM": [
+   323.95,
+   325.88
+  ],
+  "V": [
+   426.3801,
+   429.61
+  ],
+  "MA": [
+   662.53,
+   668.83
+  ],
+  "BAC": [
+   48.965,
+   49.275
+  ],
+  "GS": [
+   833.0,
+   842.931
+  ],
+  "UNH": [
+   349.565,
+   356.64
+  ],
+  "LLY": [
+   1394.76,
+   1420.1685
+  ],
+  "JNJ": [
+   271.15,
+   273.11
+  ],
+  "ABBV": [
+   288.63,
+   292.1379
+  ],
+  "MRK": [
+   142.22,
+   145.595
+  ],
+  "PFE": [
+   28.575,
+   28.86
+  ],
+  "TMO": [
+   687.38,
+   696.91
+  ],
+  "ABT": [
+   106.0,
+   107.0499
+  ],
+  "PG": [
+   171.87,
+   172.94
+  ],
+  "KO": [
+   94.91,
+   95.64
+  ],
+  "PEP": [
+   141.56,
+   142.38
+  ],
+  "WMT": [
+   128.165,
+   129.57
+  ],
+  "COST": [
+   1073.955,
+   1082.0
+  ],
+  "HD": [
+   351.51,
+   356.28
+  ],
+  "MCD": [
+   273.875,
+   275.77
+  ],
+  "NKE": [
+   35.401,
+   35.81
+  ],
+  "XOM": [
+   162.665,
+   166.03
+  ],
+  "CVX": [
+   213.54,
+   217.5
+  ],
+  "CAT": [
+   580.955,
+   588.0
+  ],
+  "GE": [
+   329.1587,
+   333.175
+  ],
+  "HON": [
+   226.475,
+   231.69
+  ],
+  "BA": [
+   169.1,
+   171.065
+  ],
+  "LIN": [
+   522.41,
+   530.17
+  ],
+  "T": [
+   22.03,
+   23.07
+  ],
+  "VZ": [
+   46.35,
+   47.17
+  ]
+ },
+ "held": {
+  "META": {
+   "quantity": 36,
+   "entry": 647.33,
+   "stop": 639.44,
+   "target": 663.11,
+   "time": "10:10"
+  },
+  "BA": {
+   "quantity": 136,
+   "entry": 171.43,
+   "stop": 170.0825,
+   "target": 174.125,
+   "time": "10:10"
+  },
+  "HD": {
+   "quantity": 65,
+   "entry": 356.44,
+   "stop": 353.895,
+   "target": 361.53,
+   "time": "10:30"
+  },
+  "INTC": {
+   "quantity": 381,
+   "entry": 61.37,
+   "stop": 60.2725,
+   "target": 63.565,
+   "time": "11:20"
+  }
+ },
+ "traded": [
+  "META",
+  "DIS",
+  "BA",
+  "HD",
+  "INTC"
+ ],
+ "realized_chf": 114.62736312565539,
+ "fills": [
+  {
+   "time": "10:10",
+   "ticker": "META",
+   "side": "BUY",
+   "quantity": 36,
+   "price": 647.33,
+   "fx": 0.8475599884986877,
+   "reason": "Breakout: 647.33 is above the opening range (631.79 to 647.09), the share is up +2.2% on the day and SPY is above its open",
+   "check": "Opening range 631.79 to 647.09; price 647.33 at 10:10 New York; stop 639.44, target 663.11",
+   "live": true,
+   "details": {
+    "range_low": 631.79,
+    "range_high": 647.09,
+    "stop": 639.44,
+    "target": 663.11,
+    "day_move": 0.02188,
+    "spy_move": 0.00359,
+    "lead_on_spy": 0.01829
+   }
+  },
+  {
+   "time": "10:10",
+   "ticker": "DIS",
+   "side": "BUY",
+   "quantity": 181,
+   "price": 129.15,
+   "fx": 0.8475599884986877,
+   "reason": "Breakout: 129.15 is above the opening range (128.03 to 129.13), the share is up +0.4% on the day and SPY is above its open",
+   "check": "Opening range 128.03 to 129.13; price 129.15 at 10:10 New York; stop 128.58, target 130.29",
+   "live": true,
+   "details": {
+    "range_low": 128.03,
+    "range_high": 129.135,
+    "stop": 128.5825,
+    "target": 130.285,
+    "day_move": 0.00435,
+    "spy_move": 0.00359,
+    "lead_on_spy": 0.00077
+   }
+  },
+  {
+   "time": "10:10",
+   "ticker": "BA",
+   "side": "BUY",
+   "quantity": 136,
+   "price": 171.43,
+   "fx": 0.8475599884986877,
+   "reason": "Breakout: 171.43 is above the opening range (169.10 to 171.06), the share is up +0.2% on the day and SPY is above its open",
+   "check": "Opening range 169.10 to 171.06; price 171.43 at 10:10 New York; stop 170.08, target 174.13",
+   "live": true,
+   "details": {
+    "range_low": 169.1,
+    "range_high": 171.065,
+    "stop": 170.0825,
+    "target": 174.125,
+    "day_move": 0.0024,
+    "spy_move": 0.00359,
+    "lead_on_spy": -0.00119
+   }
+  },
+  {
+   "time": "10:30",
+   "ticker": "HD",
+   "side": "BUY",
+   "quantity": 65,
+   "price": 356.44,
+   "fx": 0.8465999960899353,
+   "reason": "Breakout: 356.44 is above the opening range (351.51 to 356.28), the share is up +0.3% on the day and SPY is above its open",
+   "check": "Opening range 351.51 to 356.28; price 356.44 at 10:30 New York; stop 353.89, target 361.53",
+   "live": true,
+   "details": {
+    "range_low": 351.51,
+    "range_high": 356.28,
+    "stop": 353.895,
+    "target": 361.53,
+    "day_move": 0.00324,
+    "spy_move": 0.00337,
+    "lead_on_spy": -0.00013
+   }
+  },
+  {
+   "time": "11:20",
+   "ticker": "DIS",
+   "side": "SELL",
+   "quantity": 181,
+   "price": 130.3,
+   "fx": 0.8462899923324585,
+   "reason": "Target: rose to 130.30, at or over the target at 130.28 (twice the risk taken)",
+   "live": true,
+   "pnl_chf": 114.63,
+   "check": "Bought at 129.15 (10:10); stop 128.58, target 130.28; now 130.30"
+  },
+  {
+   "time": "11:20",
+   "ticker": "INTC",
+   "side": "BUY",
+   "quantity": 381,
+   "price": 61.37,
+   "fx": 0.8462899923324585,
+   "reason": "Breakout: 61.37 is above the opening range (59.53 to 61.01), the share is up +3.7% on the day and SPY is above its open",
+   "check": "Opening range 59.53 to 61.01; price 61.37 at 11:20 New York; stop 60.27, target 63.57",
+   "live": true,
+   "details": {
+    "range_low": 59.535,
+    "range_high": 61.01,
+    "stop": 60.2725,
+    "target": 63.565,
+    "day_move": 0.03666,
+    "spy_move": 0.00689,
+    "lead_on_spy": 0.02977
+   }
+  }
+ ],
+ "checks": 34,
+ "last_check": "2026-12-01T17:45:52.618742+00:00",
+ "finished": false,
+ "notes": []
+}
