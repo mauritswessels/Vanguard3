@@ -2,6 +2,6 @@
 # requirements.txt pins the exact versions (and their file hashes) that are
 # installed; rebuild it from this file as the README says ("Updating the
 # pinned packages").
-yfinance>=0.2.40
-pandas>=3.1.0
-numpy>=1.24
+yfinance>=1.8.0
+pandas>=3.1.1
+numpy>=2.5.5
