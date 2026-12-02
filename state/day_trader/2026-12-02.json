@@ -204,44 +204,16 @@
    47.32
   ]
  },
- "held": {
-  "CVX": {
-   "quantity": 108,
-   "entry": 217.33,
-   "stop": 216.0825,
-   "target": 219.825,
-   "time": "10:05"
-  },
-  "IBM": {
-   "quantity": 94,
-   "entry": 249.8,
-   "stop": 248.335,
-   "target": 252.73,
-   "time": "10:05"
-  },
-  "MCD": {
-   "quantity": 85,
-   "entry": 274.84,
-   "stop": 273.135,
-   "target": 278.25,
-   "time": "10:05"
-  },
-  "KO": {
-   "quantity": 246,
-   "entry": 95.41,
-   "stop": 94.895,
-   "target": 96.44,
-   "time": "10:35"
-  }
- },
+ "held": {},
  "traded": [
   "CVX",
   "IBM",
   "MCD",
   "GE",
-  "KO"
+  "KO",
+  "T"
  ],
- "realized_chf": -217.21394925364075,
+ "realized_chf": -203.82463678932982,
  "fills": [
   {
    "time": "10:05",
@@ -354,10 +326,90 @@
     "spy_move": -0.00206,
     "lead_on_spy": 0.01727
    }
+  },
+  {
+   "time": "13:00",
+   "ticker": "IBM",
+   "side": "SELL",
+   "quantity": 94,
+   "price": 252.73,
+   "fx": 0.8492299914360046,
+   "reason": "Target: rose to 252.73, at or over the target at 252.73 (twice the risk taken)",
+   "live": true,
+   "pnl_chf": 198.52,
+   "check": "Bought at 249.80 (10:05); stop 248.34, target 252.73; now 252.73"
+  },
+  {
+   "time": "13:00",
+   "ticker": "T",
+   "side": "BUY",
+   "quantity": 1018,
+   "price": 23.09,
+   "fx": 0.8492299914360046,
+   "reason": "Breakout: 23.09 is above the opening range (22.88 to 23.03), the share is up +1.4% on the day and SPY is above its open",
+   "check": "Opening range 22.88 to 23.03; price 23.09 at 13:00 New York; stop 22.95, target 23.36",
+   "live": true,
+   "details": {
+    "range_low": 22.88,
+    "range_high": 23.03,
+    "stop": 22.955,
+    "target": 23.36,
+    "day_move": 0.01405,
+    "spy_move": 0.00212,
+    "lead_on_spy": 0.01193
+   }
+  },
+  {
+   "time": "14:05",
+   "ticker": "CVX",
+   "side": "SELL",
+   "quantity": 108,
+   "price": 216.08,
+   "fx": 0.8495500087738037,
+   "reason": "Stop: fell to 216.08, at or under the stop at 216.08 (the middle of the opening range)",
+   "live": true,
+   "pnl_chf": -142.3,
+   "check": "Bought at 217.33 (10:05); stop 216.08, target 219.82; now 216.08"
+  },
+  {
+   "time": "14:35",
+   "ticker": "MCD",
+   "side": "SELL",
+   "quantity": 85,
+   "price": 278.36,
+   "fx": 0.8494200110435486,
+   "reason": "Target: rose to 278.36, at or over the target at 278.25 (twice the risk taken)",
+   "live": true,
+   "pnl_chf": 223.36,
+   "check": "Bought at 274.84 (10:05); stop 273.13, target 278.25; now 278.36"
+  },
+  {
+   "time": "15:15",
+   "ticker": "KO",
+   "side": "SELL",
+   "quantity": 246,
+   "price": 94.86,
+   "fx": 0.8489999771118164,
+   "reason": "Stop: fell to 94.86, at or under the stop at 94.89 (the middle of the opening range)",
+   "live": true,
+   "pnl_chf": -146.69,
+   "check": "Bought at 95.41 (10:35); stop 94.89, target 96.44; now 94.86"
+  },
+  {
+   "time": "15:50",
+   "ticker": "T",
+   "side": "SELL",
+   "quantity": 1018,
+   "price": 22.99,
+   "fx": 0.8491799831390381,
+   "reason": "Day's end: sold before the close, a day trader holds nothing overnight",
+   "live": true,
+   "pnl_chf": -119.51,
+   "check": "Bought at 23.09 (13:00); stop 22.95, target 23.36; now 22.99"
   }
  ],
- "checks": 24,
- "last_check": "2026-12-02T16:55:52.618990+00:00",
- "finished": false,
+ "checks": 71,
+ "last_check": "2026-12-02T20:50:52.668742+00:00",
+ "finished": true,
  "notes": []
 }
