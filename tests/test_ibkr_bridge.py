@@ -542,7 +542,7 @@ class StandInTest(unittest.TestCase):
                     return []
                 return super().reqContractDetails(contract)
         contract, why = bridge.find_stock(OnlyDirect(), api, "SAN.PA")
-        self.assertEqual((contract.symbol, contract.exchange), ("SAN", "SMART"))
+        self.assertEqual((contract.symbol, contract.exchange), ("SAN", "SBF"))
         contract, why = bridge.find_stock(FakeIB(unknown={"SAN"}), api,
                                           "SAN.PA")
         self.assertEqual((contract, why),

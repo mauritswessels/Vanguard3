@@ -449,6 +449,7 @@ export interface IbkrSummary {
     orders: {
       planned: number; sent: number; refused: number;
       orders: { ticker: string; holds_as: string | null; side: "BUY" | "SELL"; quantity: number; value: number; outcome: string; note?: string }[];
+      currency?: { currency: string; side: "BUY" | "SELL"; amount: number; value: number | null; outcome: string; note?: string }[];
       kept_in_cash: { ticker: string; holds_as: string | null; reason: string }[];
     };
     previous_orders: { date: string; sent: number; filled: number; partly_filled: number; not_filled: number } | null;

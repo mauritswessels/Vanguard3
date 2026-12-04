@@ -119,9 +119,9 @@ def find_stock(ib, api, ticker: str):
         return [d.contract for d in ib.reqContractDetails(asked) or []
                 if d.contract is not None]
 
-    found = ask("SMART")
+    found, routing = ask("SMART"), "SMART"
     if not found and exchange:
-        found = ask(exchange)
+        found, routing = ask(exchange), exchange
     shares = [c for c in found if getattr(c, "secType", "STK") == "STK"]
     if len(shares) > 1:
         # Only then filter on the exchange: a single answer is taken as
@@ -130,10 +130,14 @@ def find_stock(ib, api, ticker: str):
                   and exchange in (c.primaryExchange, c.exchange)]
     if len(shares) == 1:
         contract = shares[0]
-        contract.exchange = "SMART"     # let IBKR pick the best venue
+        # Smart routing lets IBKR pick the best venue; a share only the
+        # home exchange knows is sent there.
+        contract.exchange = routing
         return contract, ""
     if not found:
         return None, "IBKR does not know this market"
+    if not shares:
+        return None, "IBKR knows this name, but not as a share"
     offered = ", ".join(sorted(
         f"{c.symbol} on {c.primaryExchange or c.exchange}" for c in found))
     return None, f"IBKR offers more than one market by this name: {offered}"
