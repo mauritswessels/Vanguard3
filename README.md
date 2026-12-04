@@ -1025,7 +1025,7 @@ Rows of `history`:
 | `sim` | `value_chf`, `cash_chf`, `invested`, `positions` |
 | `tracking` | The row's returns, `since`, `holdings_gap`, and `tracking_error_yearly`: how much the daily differences swing, scaled to a year (from 5 mornings on) |
 | `weights` | Per market, biggest first: `ticker`, `holds_as` (the European fund held instead of a US one, or `null`), `sim`, `real`, `difference` |
-| `orders` | `planned`, `sent`, `refused`; `orders` (`ticker`, `holds_as`, `side`, `quantity`, `value` in the account currency, `outcome` "sent" or "refused", `note`); `currency` (currency changes: `currency`, `side`, `amount`, `value`, `outcome`); `kept_in_cash` (`ticker`, `holds_as`, `reason`) |
+| `orders` | `planned`, `sent`, `refused`; `orders` (`ticker`, `holds_as`, `side`, `quantity`, `value` in the account currency, `outcome` "sent" or "refused", `note`); `currency` (currency changes: `currency`, `side`, `amount`, `value`, `outcome`, `note`: what became of it, with only IBKR's error code for a refusal); `kept_in_cash` (`ticker`, `holds_as`, `reason`) |
 | `previous_orders` | The orders of the last earlier run and what became of them: `date`, `sent`, `filled`, `partly_filled`, `not_filled`, and `orders` (`ticker`, `holds_as`, `side`, `quantity`, `outcome`: "filled", "partly filled" or "not filled"); `null` on the first morning |
 
 ## Going live with Interactive Brokers

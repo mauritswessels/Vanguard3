@@ -61,12 +61,13 @@ class FakeIB:
     """Just enough of ``ib_async.IB`` for the bridge."""
 
     def __init__(self, account="DU123", net_liq=1_000_000.0, base="USD",
-                 positions=(), open_orders=(), unknown=(), cash=None):
+                 positions=(), open_orders=(), unknown=(), cash=None,
+                 ambiguous=()):
         self.account, self.net_liq, self.base = account, net_liq, base
         self.cash = cash or {}
         self._positions = list(positions)
         self._open = list(open_orders)
-        self.unknown = set(unknown)
+        self.unknown, self.ambiguous = set(unknown), set(ambiguous)
         self.placed, self.cancelled = [], []
         self.errorEvent = FakeEvent()
         self.next_id = 1
@@ -99,8 +100,20 @@ class FakeIB:
             if t.order is order:
                 t.orderStatus.status = "Cancelled"
 
-    def qualifyContracts(self, contract):
-        return [None] if contract.symbol in self.unknown else [contract]
+    def qualifyContracts(self, contract):       # currency pairs
+        return [contract]
+
+    def reqContractDetails(self, contract):
+        if contract.symbol in self.unknown:
+            return []
+        found = NS(symbol=contract.symbol, currency=contract.currency,
+                   exchange=contract.exchange, secType="STK",
+                   primaryExchange=contract.primaryExchange)
+        if contract.symbol in self.ambiguous:   # also listed in Madrid
+            return [NS(contract=found), NS(contract=NS(
+                symbol=contract.symbol, currency=contract.currency,
+                exchange="SMART", secType="STK", primaryExchange="BM"))]
+        return [NS(contract=found)]
 
     def placeOrder(self, contract, order):
         order.orderId = self.next_id
@@ -487,6 +500,53 @@ class StandInTest(unittest.TestCase):
                          ["NESN", "AAPL"])
         self.assertEqual(out["currency"][0]["side"], "BUY")
         self.assertIn("currency: bought 15,150 USD", said[-1])
+
+    def test_no_currency_is_bought_for_a_market_ibkr_cannot_find(self):
+        """From 25 Nov 2026 SAN.PA was refused every morning, and the euros
+        bought for it were refused as well. A market IBKR cannot find is
+        now left out before the currency is worked out."""
+        ib = FakeIB(base="CHF", net_liq=100_000.0, cash={"USD": -5_000.0},
+                    unknown={"AAPL"})
+        said = []
+        out = bridge.run(ib, api, payload(), self.params(change_currency=True),
+                         send=True, say=said.append)
+        # Only the 5'000 USD already borrowed is bought back, plus 1%.
+        contract, order = ib.placed[0]
+        self.assertEqual((contract.pair, order.totalQuantity),
+                         ("USDCHF", 5_050))
+        self.assertEqual([c.symbol for c, _ in ib.placed[1:]], ["NESN"])
+        self.assertEqual(len(out["plan"]), 2)
+        self.assertIn("Done: 1 of 2 orders placed; not accepted: AAPL",
+                      said[-1])
+
+    def test_the_home_exchange_settles_a_shared_name(self):
+        """"SAN" in euros is Sanofi in Paris and Santander in Madrid: the
+        listing on the ticker's own exchange is the one bought."""
+        ib = FakeIB(ambiguous={"SAN"})
+        contract, why = bridge.find_stock(ib, api, "SAN.PA")
+        self.assertEqual((contract.symbol, contract.primaryExchange,
+                          contract.exchange, why), ("SAN", "SBF", "SMART", ""))
+
+    def test_two_listings_on_the_same_exchange_are_not_guessed(self):
+        class Twice(FakeIB):
+            def reqContractDetails(self, contract):
+                return super().reqContractDetails(contract) * 2
+        contract, why = bridge.find_stock(Twice(), api, "SAN.PA")
+        self.assertIsNone(contract)
+        self.assertIn("more than one market", why)
+
+    def test_the_home_exchange_is_asked_when_smart_finds_nothing(self):
+        class OnlyDirect(FakeIB):
+            def reqContractDetails(self, contract):
+                if contract.exchange == "SMART":
+                    return []
+                return super().reqContractDetails(contract)
+        contract, why = bridge.find_stock(OnlyDirect(), api, "SAN.PA")
+        self.assertEqual((contract.symbol, contract.exchange), ("SAN", "SBF"))
+        contract, why = bridge.find_stock(FakeIB(unknown={"SAN"}), api,
+                                          "SAN.PA")
+        self.assertEqual((contract, why),
+                         (None, "IBKR does not know this market"))
 
     def test_left_over_currency_goes_back(self):
         plan = []

@@ -204,10 +204,17 @@ class OrderTest(unittest.TestCase):
         self.assertEqual(orders["currency"],
                          [{"currency": "USD", "side": "BUY",
                            "amount": 15_150, "value": 15_150.0,
-                           "outcome": "sent"}])
+                           "outcome": "sent", "note": "filled at 0.80"}])
         kept = {k["ticker"]: k["reason"] for k in orders["kept_in_cash"]}
         self.assertIn("key information document", kept["SAP.DE"])
         self.assertIn("No price", kept["IWM"])
+
+    def test_a_shared_name_is_explained_without_ibkrs_list(self):
+        entry = {"status": "unknown market",
+                 "note": "not accepted: IBKR offers more than one market by "
+                         "this name: SAN on BM, SAN on SBF"}
+        self.assertEqual(summary.public_note(entry),
+                         "IBKR offers more than one market by this name")
 
     def test_fills_are_judged_from_the_next_mornings_holdings(self):
         buy = {"ticker": "X", "side": "BUY", "now": 10, "target": 30}
