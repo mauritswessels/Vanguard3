@@ -168,7 +168,10 @@ def public_note(entry: dict) -> str:
     only IBKR's error codes, never its message."""
     note = entry.get("note", "")
     if entry.get("status") == "unknown market":
-        return "IBKR does not know this market"
+        # The bridge's own words, without the list of IBKR's matches.
+        why = note.removeprefix("not accepted: ").split(":")[0]
+        return (why if why.startswith("IBKR")
+                else "IBKR does not know this market")
     if refused(entry):
         codes = sorted(set(re.findall(r"\(code (\d+)\)", note)), key=int)
         return ("IBKR did not accept the order"
@@ -187,7 +190,8 @@ def order_part(run: dict) -> dict:
               for s in run.get("sent", [])]
     currency = [{"currency": c["currency"], "side": c["side"],
                  "amount": c["amount"], "value": rounded(c.get("value"), 2),
-                 "outcome": "refused" if refused(c) else "sent"}
+                 "outcome": "refused" if refused(c) else "sent",
+                 "note": public_note(c)}
                 for c in run.get("currency", [])]
     kept = ([{"ticker": t, "holds_as": holds_as(t), "reason": KID}
              for t in run.get("kept_in_cash", [])]

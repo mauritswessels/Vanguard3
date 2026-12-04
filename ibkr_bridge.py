@@ -101,6 +101,44 @@ def ib_symbol(ticker: str) -> tuple[str, str, str]:
     return ticker.replace("-", " "), config.WATCHLIST.get(ticker, "USD"), ""
 
 
+def find_stock(ib, api, ticker: str):
+    """IBKR's contract for a watchlist ticker, and why when there is none.
+
+    Asks IBKR for every match and keeps the share listed on the ticker's
+    own home exchange. The plain lookup used before gave up as soon as
+    IBKR answered with more than one match (a short name such as "SAN" in
+    euros fits Sanofi in Paris and Santander in Madrid), and SAN.PA was
+    refused every morning from 25 Nov 2026. When the smart-routed lookup
+    finds nothing, the home exchange is asked directly. If more than one
+    share is still left, nothing is guessed: the order is skipped and the
+    log names what IBKR offered."""
+    symbol, currency, exchange = ib_symbol(ticker)
+
+    def ask(where: str) -> list:
+        asked = api.Stock(symbol, where, currency, primaryExchange=exchange)
+        return [d.contract for d in ib.reqContractDetails(asked) or []
+                if d.contract is not None]
+
+    found = ask("SMART")
+    if not found and exchange:
+        found = ask(exchange)
+    shares = [c for c in found if getattr(c, "secType", "STK") == "STK"]
+    if len(shares) > 1:
+        # Only then filter on the exchange: a single answer is taken as
+        # IBKR gives it, as the plain lookup did.
+        shares = [c for c in shares if exchange
+                  and exchange in (c.primaryExchange, c.exchange)]
+    if len(shares) == 1:
+        contract = shares[0]
+        contract.exchange = "SMART"     # let IBKR pick the best venue
+        return contract, ""
+    if not found:
+        return None, "IBKR does not know this market"
+    offered = ", ".join(sorted(
+        f"{c.symbol} on {c.primaryExchange or c.exchange}" for c in found))
+    return None, f"IBKR offers more than one market by this name: {offered}"
+
+
 def universe_index() -> dict[tuple[str, str], str]:
     """``(IBKR symbol, currency) -> watchlist ticker``."""
     return {ib_symbol(t)[:2]: t for t in config.WATCHLIST}
@@ -487,6 +525,17 @@ def run(ib, api, payload: dict, p: dict, send: bool = False,
                 and o["price"] is not None):
             o["limit"] = limit_price(o["side"], o["price"],
                                      p["us_limit_room"])
+    # Look every market up before changing currency: a market IBKR cannot
+    # find is not bought, so no dollars or euros are bought for it either.
+    contracts, unknown = {}, []
+    for o in plan:
+        contract, why = find_stock(ib, api, o["ticker"])
+        if contract is None:
+            unknown.append({**o, "status": "unknown market",
+                            "note": f"not accepted: {why}"})
+        else:
+            contracts[o["ticker"]] = contract
+    plan = [o for o in plan if o["ticker"] in contracts]
     fx = (currency_plan(plan, cash_balances(ib, account), base, payload,
                         p["min_trade_pct"] * net_liq)
           if p.get("change_currency") else [])
@@ -506,7 +555,10 @@ def run(ib, api, payload: dict, p: dict, send: bool = False,
                else f"left over, back into {base}")
         say(f"  {'Buy' if c['side'] == 'BUY' else 'Sell'} {c['amount']:,} "
             f"{c['currency']} (about {c['value']:,.0f} {base}): {why}")
-    if not plan:
+    for o in unknown:
+        say(f"  {o['ticker']}: {o['note'][len('not accepted: '):]}, "
+            "skipped")
+    if not plan and not unknown:
         say("Already matches the agent. No orders needed.")
     for o in plan:
         limit = f", limit {o['limit']:.2f} USD" if "limit" in o else ""
@@ -524,7 +576,10 @@ def run(ib, api, payload: dict, p: dict, send: bool = False,
     result = {"account": account, "base": base, "net_liq": net_liq,
               "gross": gross, "positions": count, "held": held,
               "agent": p["agent"], "results_of": payload["last"],
-              "plan": plan, "sent": [], "kept_in_cash": kept,
+              "plan": plan + [{k: v for k, v in o.items()
+                               if k not in ("status", "note")}
+                              for o in unknown],
+              "sent": [], "kept_in_cash": kept,
               "no_price": unpriced, "currency": fx, "not_filled": unfilled}
 
     ours = [t for t in ib.reqAllOpenOrders()
@@ -567,16 +622,9 @@ def run(ib, api, payload: dict, p: dict, send: bool = False,
                                 orderRef=p["order_ref"], account=account)
         changes.append((c, ib.placeOrder(contract, order)))
     sent = []
+    result["sent"].extend(unknown)
     for o in plan:
-        symbol, currency, exchange = ib_symbol(o["ticker"])
-        contract = api.Stock(symbol, "SMART", currency,
-                             primaryExchange=exchange)
-        found = ib.qualifyContracts(contract)
-        if not found or found[0] is None:
-            say(f"  {o['ticker']}: IBKR does not know this market, skipped")
-            result["sent"].append({**o, "status": "unknown market",
-                                   "note": "not accepted: unknown market"})
-            continue
+        contract = contracts[o["ticker"]]
         kind = dict(tif="DAY", orderRef=p["order_ref"], account=account)
         if "limit" in o:                      # a US share, see above
             order = api.LimitOrder(o["side"], o["quantity"], o["limit"],
@@ -599,10 +647,11 @@ def run(ib, api, payload: dict, p: dict, send: bool = False,
     refused = [s["ticker"] for s in result["sent"]
                if s["note"].startswith("not accepted")]
     kept += remember_blocked(result["sent"], p.get("blocked_file"))
-    if not plan:
+    total = len(plan) + len(unknown)
+    if not total:
         done = "Done: no orders needed"
     else:
-        done = (f"Done: {len(plan) - len(refused)} of {len(plan)} orders "
+        done = (f"Done: {total - len(refused)} of {total} orders "
                 "placed"
                 + (f"; not accepted: {', '.join(refused)}" if refused else ""))
     changed = [f"{'bought' if c['side'] == 'BUY' else 'sold'} "

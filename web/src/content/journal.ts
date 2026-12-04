@@ -18,6 +18,10 @@ export interface Entry {
 
 export const JOURNAL: Entry[] = [
   {
+    date: "2026-12-04", tag: "Infrastructure", title: "Sanofi reaches the broker",
+    text: "From 25 November the Team Manager held the French drug maker Sanofi (SAN.PA), but every morning Interactive Brokers turned down the copy of that buy, along with the euros bought to pay for it, so the real paper account sat about 5% short of the simulation. The short name \"SAN\" fits more than one company, and the bridge gave up instead of picking the Paris listing. It now asks the broker for every match and keeps the one on the share's own exchange, and it no longer buys currency for a share the broker cannot find. From Monday 7 December the morning run buys Sanofi like the other European shares.",
+  },
+  {
     date: "2026-11-29", tag: "Agents", title: "A holiday no longer costs a trade",
     text: "On Thanksgiving (26 November) New York was closed and Europe was open. One agent had decided the evening before to sell a US share and use the money to buy a French one. The sale had to wait for New York to reopen, so the buy was tried without that money and turned down for lack of cash. Now a buy like that waits for its sale and both go through at the next open.",
   },
