@@ -1,6 +1,29 @@
 {
  "reports": [
   {
+   "week_start": "2026-11-30",
+   "week_end": "2026-12-04",
+   "generated_utc": "2026-12-05T16:15+00:00",
+   "text": "Every agent finished the week in the green, and the S&P 500 fund (SPY) rose 1.9%. Markets bounced even though there was worrying news: according to the News Analyst, the week brought fears about AI company revenue, a surprise drop in jobs numbers and new tariff threats. One week is far too short to judge anyone's skill, so treat all of this as a snapshot.\n\nThe AI Learner did best at +3.3%, beating SPY without making a single trade. Bargain Hunter (fixed) came next at +3.0%, then Trend Follower (fixed) at +2.8%. Bargain Hunter (fixed) mostly sold shares that had bounced back to their 20-day average, such as USO for a gain of 769 CHF, and ended with 71% in cash. At the bottom, the Day Trader made just +0.6% after 44 trades and the Monkey (random picks) made +0.7%. The Day Trader was stopped out of KO and T for small losses, and it holds nothing overnight, so it ends each day in cash.\n\nOver the same days, most agents are ahead of Buy & Hold All Markets, which is up 1.6% since 22 October. Volatility Protected (fixed) leads at +3.7%. The AI Learner (-0.2%) and the Monkey (-1.7%) are behind it over that period.\n\nThe original Bargain Hunter hit a stop-loss on NVDA, selling after a 15% drop and losing 1,815 CHF. Its \"fixed\" twin still holds NVDA, down 24%, yet had the better week. The News Analyst and its Opus twin were both cautious. The News Analyst (on a smaller Claude model) sold MRK, KO and MSFT and holds 60% cash, finishing at +1.0%. Opus kept more invested, bought only GOOGL, and finished at +0.9%. Opus is still holding MSFT, down 13%. Opus said it wants to avoid selling in a panic after sharp moves.\n\nThe Team Manager made 30 trades as it switched to backing the recent best agents, and finished at +1.5%.\n\nThe lesson: being busy is not the same as being smart. The AI Learner and Volatility Protected (fixed) did well with zero trades, while the Day Trader's 44 trades earned the least. Often the simplest plan is to pick sensible holdings and let time work.",
+   "model": "claude-sonnet-5-5",
+   "usage": {
+    "input_tokens": 11334,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 0
+    },
+    "output_tokens": 1975,
+    "output_tokens_details": {
+     "thinking_tokens": 1204
+    },
+    "service_tier": "standard",
+    "inference_geo": "global",
+    "speed": "standard"
+   }
+  },
+  {
    "week_start": "2026-11-23",
    "week_end": "2026-11-27",
    "generated_utc": "2026-11-28T16:04+00:00",
