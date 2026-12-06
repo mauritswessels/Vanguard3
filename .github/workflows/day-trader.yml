@@ -55,11 +55,14 @@ jobs:
         run: pip install -r requirements.txt
 
       # A little under the job's limit, so the record is still saved.
+      # GitHub sometimes starts this part hours early or late: the script
+      # stops by itself 15 minutes before the step's limit (--max-minutes),
+      # saves the day so far, and the afternoon part carries on.
       - name: Trade until 12:45 New York time
         timeout-minutes: 315
         env:
           FINNHUB_API_KEY: ${{ secrets.FINNHUB_API_KEY }}
-        run: python day_trader.py --until 12:45
+        run: python day_trader.py --until 12:45 --max-minutes 300
 
       - name: Save the morning
         if: always()
@@ -100,11 +103,13 @@ jobs:
       - name: Install dependencies
         run: pip install -r requirements.txt
 
+      # Stops by itself before the step's limit too; whatever is left of
+      # the day is replayed by the evening run.
       - name: Trade until the close
         timeout-minutes: 285
         env:
           FINNHUB_API_KEY: ${{ secrets.FINNHUB_API_KEY }}
-        run: python day_trader.py
+        run: python day_trader.py --max-minutes 270
 
       - name: Save the day
         if: always()

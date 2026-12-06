@@ -161,10 +161,19 @@ def start_account(state_path: Path, folder: Path, day: str, params: dict,
 def run_live(until: str | None = None, folder: Path = config.DAY_TRADER_DIR,
              state_path: Path = config.PAPER_STATE_FILE, *, now_fn=None,
              sleep_fn=time.sleep, quotes_fn=None, fx_fn=None, bars_fn=None,
-             params: dict | None = None) -> DayBook | None:
+             params: dict | None = None, max_minutes: float | None = None
+             ) -> DayBook | None:
     """Trade today live until ``until`` (New York time, ``HH:MM``) or the
-    last check of the day. Saves the day's record after every check and
-    returns it (``None`` when there is nothing to do today).
+    last check of the day, and for at most ``max_minutes`` from the start.
+    Saves the day's record after every check and returns it (``None`` when
+    there is nothing to do today).
+
+    ``max_minutes`` keeps the run inside its GitHub step's time limit. On 2
+    Dec 2026 GitHub started the morning part at 06:44 New York: waiting for
+    the open and trading until 12:45 took longer than the step may run, so
+    GitHub killed it at 12:00 and sent a false alarm. With the limit the
+    run stops by itself in time, saves the day's record, and the next part
+    (or the evening replay) carries on from there.
 
     The keyword arguments replace the clock, the waiting and the price
     sources (the tests use made-up ones)."""
@@ -185,6 +194,8 @@ def run_live(until: str | None = None, folder: Path = config.DAY_TRADER_DIR,
     end = times[-1]
     if until:
         end = min(end, pd.Timestamp(f"{day} {until}", tz=NY).tz_convert("UTC"))
+    if max_minutes is not None:
+        end = min(end, now + pd.Timedelta(minutes=max_minutes))
     book = load_book(folder, day)
     if book is not None and book.finished:
         logger.info("Today's day trading is already done")
@@ -192,6 +203,11 @@ def run_live(until: str | None = None, folder: Path = config.DAY_TRADER_DIR,
     if now > end:
         logger.info("Too late for this part of the day (until %s New York)",
                     ny_time(end))
+        return book
+    if times[0] > end:
+        logger.info("Started at %s New York, too early: this part would have "
+                    "to stop before the first check at %s, so it leaves the "
+                    "day to the next part", ny_time(now), ny_time(times[0]))
         return book
     if quotes_fn is finnhub_feed.snapshots and not finnhub_feed.api_key():
         logger.warning("FINNHUB_API_KEY is not set: no live prices, so the "
@@ -359,6 +375,10 @@ def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     parser.add_argument("--until", help="stop after this New York time "
                         "(HH:MM); default: the close")
+    parser.add_argument("--max-minutes", type=float, metavar="MIN",
+                        help="stop at the latest this many minutes after "
+                        "starting (keeps a run that GitHub started early "
+                        "inside its time limit)")
     parser.add_argument("--replay", type=int, metavar="DAYS",
                         help="replay the rules on the last DAYS sessions "
                         "(at most about 55) and print the results")
@@ -370,7 +390,8 @@ def main() -> None:
     if args.replay:
         print_replay(replay_days(args.replay))
         return
-    book = run_live(args.until, args.folder, args.state)
+    book = run_live(args.until, args.folder, args.state,
+                    max_minutes=args.max_minutes)
     if book is not None:
         print(f"Saved {book_path(args.folder, book.day)}")
 
