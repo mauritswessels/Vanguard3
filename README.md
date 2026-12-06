@@ -342,7 +342,9 @@ nothing to run.
 
 It runs on GitHub Actions (workflow "Day trader", weekdays): one job from
 before the open to 12:45 New York time, a second one to the close (a job
-may run at most 6 hours). Each check reads real-time prices from Finnhub
+may run at most 6 hours). Each part stops by itself shortly before its time
+limit (`--max-minutes`), so a part GitHub starts hours early still saves
+its record and hands over to the next one instead of being cut off. Each check reads real-time prices from Finnhub
 (`FINNHUB_API_KEY`; a 5-minute check of 51 quotes stays under the free
 plan's 60 a minute) and the dollar rate from Yahoo, and the run writes the
 day's record, every check and fill, to `state/day_trader/<day>.json`.

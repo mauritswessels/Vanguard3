@@ -240,13 +240,16 @@ class LiveRunTest(unittest.TestCase):
     def tearDown(self):
         self.tmp.cleanup()
 
-    def live(self, until=None, start=f"{DAY} 13:05", data=None):
+    def live(self, until=None, start=f"{DAY} 13:05", data=None,
+             max_minutes=None):
         data = data or market_bars()
         clock = Clock(pd.Timestamp(start, tz="UTC"))
+        self.clock = clock
         return day_trader.run_live(
             until, self.folder, self.state, now_fn=clock.now,
             sleep_fn=clock.sleep, quotes_fn=live_feed(clock, data),
-            fx_fn=lambda: FX, bars_fn=lambda tickers, day: data)
+            fx_fn=lambda: FX, bars_fn=lambda tickers, day: data,
+            max_minutes=max_minutes)
 
     def test_live_day_matches_the_replay(self):
         book = self.live()
@@ -287,6 +290,48 @@ class LiveRunTest(unittest.TestCase):
         self.assertTrue(any(r["live"] for r in book.fills
                             if r["time"] > "11:06"))
         self.assertTrue(any("caught up" in n for n in book.notes))
+
+    def test_an_early_start_stops_inside_its_time_limit(self):
+        """On 2 Dec 2026 GitHub started the morning part at 06:44 New
+        York. Waiting for the open and trading until 12:45 took longer than
+        the step may run, so GitHub killed it. With a time limit the run
+        stops by itself, saves the day, and the next part carries on."""
+        start = pd.Timestamp(f"{DAY} 10:44", tz="UTC")      # 06:44 New York
+        morning = self.live(until="12:45", start=f"{DAY} 10:44",
+                            max_minutes=300)
+        self.assertLessEqual(self.clock.now() - start,
+                             pd.Timedelta(minutes=305))
+        self.assertFalse(morning.finished)
+        self.assertLessEqual(pd.Timestamp(morning.last_check),
+                             start + pd.Timedelta(minutes=300))
+        self.assertGreater(morning.checks, 0)
+        self.assertEqual(load_book(self.folder, DAY).to_dict(),
+                         morning.to_dict())
+        afternoon = self.live(start=f"{DAY} 15:46", max_minutes=270)
+        self.assertTrue(afternoon.finished)
+        self.assertEqual(afternoon.checks, 71)
+        self.assertEqual(summary(afternoon.fills),
+                         summary(replayed().book.fills))
+
+    def test_a_part_that_must_stop_before_the_open_does_nothing(self):
+        # 04:00 New York with 5 hours to run: it would stop before the
+        # first check, so it neither waits nor writes a record.
+        book = self.live(start=f"{DAY} 08:00", max_minutes=300)
+        self.assertIsNone(book)
+        self.assertIsNone(load_book(self.folder, DAY))
+        self.assertEqual(self.clock.now(),
+                         pd.Timestamp(f"{DAY} 08:00", tz="UTC"))
+
+    def test_the_workflow_stops_each_part_before_github_does(self):
+        import re
+        text = (Path(__file__).resolve().parent.parent / ".github"
+                / "workflows" / "day-trader.yml").read_text()
+        for step in ("Trade until 12:45 New York time", "Trade until the close"):
+            block = text.split(f"- name: {step}", 1)[1].split("- name:")[0]
+            limit = int(re.search(r"timeout-minutes: (\d+)", block).group(1))
+            own = float(re.search(r"--max-minutes (\d+)", block).group(1))
+            # Room for the last check and saving the record.
+            self.assertLessEqual(own + 10, limit, step)
 
     def test_a_late_afternoon_part_catches_up_too(self):
         self.live(until="12:45")
