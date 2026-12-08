@@ -205,11 +205,145 @@
   ]
  },
  "held": {},
- "traded": [],
- "realized_chf": 0.0,
- "fills": [],
- "checks": 34,
- "last_check": "2026-12-08T17:45:52.859071+00:00",
- "finished": false,
+ "traded": [
+  "VZ",
+  "V",
+  "MRK",
+  "PG"
+ ],
+ "realized_chf": -0.8362833636638243,
+ "fills": [
+  {
+   "time": "14:05",
+   "ticker": "VZ",
+   "side": "BUY",
+   "quantity": 474,
+   "price": 49.04,
+   "fx": 0.8556200265884399,
+   "reason": "Breakout: 49.04 is above the opening range (47.75 to 48.84), the share is up +0.7% on the day and SPY is above its open",
+   "check": "Opening range 47.75 to 48.84; price 49.04 at 14:05 New York; stop 48.30, target 50.52",
+   "live": true,
+   "details": {
+    "range_low": 47.75,
+    "range_high": 48.845,
+    "stop": 48.2975,
+    "target": 50.525,
+    "day_move": 0.00657,
+    "spy_move": 0.0042,
+    "lead_on_spy": 0.00237
+   }
+  },
+  {
+   "time": "14:05",
+   "ticker": "V",
+   "side": "BUY",
+   "quantity": 53,
+   "price": 436.37,
+   "fx": 0.8556200265884399,
+   "reason": "Breakout: 436.37 is above the opening range (432.24 to 435.99), the share is up +0.6% on the day and SPY is above its open",
+   "check": "Opening range 432.24 to 435.99; price 436.37 at 14:05 New York; stop 434.12, target 440.88",
+   "live": true,
+   "details": {
+    "range_low": 432.24,
+    "range_high": 435.99,
+    "stop": 434.115,
+    "target": 440.88,
+    "day_move": 0.00648,
+    "spy_move": 0.0042,
+    "lead_on_spy": 0.00228
+   }
+  },
+  {
+   "time": "14:05",
+   "ticker": "MRK",
+   "side": "BUY",
+   "quantity": 161,
+   "price": 143.78,
+   "fx": 0.8556200265884399,
+   "reason": "Breakout: 143.78 is above the opening range (141.66 to 143.53), the share is up +0.5% on the day and SPY is above its open",
+   "check": "Opening range 141.66 to 143.53; price 143.78 at 14:05 New York; stop 142.59, target 146.16",
+   "live": true,
+   "details": {
+    "range_low": 141.66,
+    "range_high": 143.525,
+    "stop": 142.5925,
+    "target": 146.155,
+    "day_move": 0.0051,
+    "spy_move": 0.0042,
+    "lead_on_spy": 0.0009
+   }
+  },
+  {
+   "time": "14:05",
+   "ticker": "PG",
+   "side": "BUY",
+   "quantity": 131,
+   "price": 177.22,
+   "fx": 0.8556200265884399,
+   "reason": "Breakout: 177.22 is above the opening range (175.13 to 176.91), the share is up +0.3% on the day and SPY is above its open",
+   "check": "Opening range 175.13 to 176.91; price 177.22 at 14:05 New York; stop 176.02, target 179.63",
+   "live": true,
+   "details": {
+    "range_low": 175.13,
+    "range_high": 176.905,
+    "stop": 176.0175,
+    "target": 179.625,
+    "day_move": 0.00255,
+    "spy_move": 0.0042,
+    "lead_on_spy": -0.00166
+   }
+  },
+  {
+   "time": "15:50",
+   "ticker": "MRK",
+   "side": "SELL",
+   "quantity": 161,
+   "price": 143.92,
+   "fx": 0.8556399941444397,
+   "reason": "Day's end: sold before the close, a day trader holds nothing overnight",
+   "live": true,
+   "pnl_chf": -11.99,
+   "check": "Bought at 143.78 (14:05); stop 142.59, target 146.16; now 143.92"
+  },
+  {
+   "time": "15:50",
+   "ticker": "PG",
+   "side": "SELL",
+   "quantity": 131,
+   "price": 177.32,
+   "fx": 0.8556399941444397,
+   "reason": "Day's end: sold before the close, a day trader holds nothing overnight",
+   "live": true,
+   "pnl_chf": -20.15,
+   "check": "Bought at 177.22 (14:05); stop 176.02, target 179.62; now 177.32"
+  },
+  {
+   "time": "15:50",
+   "ticker": "V",
+   "side": "SELL",
+   "quantity": 53,
+   "price": 437.28,
+   "fx": 0.8556399941444397,
+   "reason": "Day's end: sold before the close, a day trader holds nothing overnight",
+   "live": true,
+   "pnl_chf": 10.0,
+   "check": "Bought at 436.37 (14:05); stop 434.12, target 440.88; now 437.28"
+  },
+  {
+   "time": "15:50",
+   "ticker": "VZ",
+   "side": "SELL",
+   "quantity": 474,
+   "price": 49.17,
+   "fx": 0.8556399941444397,
+   "reason": "Day's end: sold before the close, a day trader holds nothing overnight",
+   "live": true,
+   "pnl_chf": 21.31,
+   "check": "Bought at 49.04 (14:05); stop 48.30, target 50.52; now 49.17"
+  }
+ ],
+ "checks": 71,
+ "last_check": "2026-12-08T20:50:52.642784+00:00",
+ "finished": true,
  "notes": []
 }
