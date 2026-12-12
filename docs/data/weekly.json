@@ -1,6 +1,29 @@
 {
  "reports": [
   {
+   "week_start": "2026-12-07",
+   "week_end": "2026-12-11",
+   "generated_utc": "2026-12-12T22:59+00:00",
+   "text": "The week of 7 to 11 December was a rough one. The S&P 500 fund (SPY) fell about 2.0%, and the \"Buy & Hold All Markets\" yardstick lost 1.3%. The News Analysts blamed a tech and AI selloff and worries about the Fed raising interest rates.\n\nAlmost every agent lost less than SPY. The best were Volatility Protected (-0.07%) and Opus Learner (-0.16%). Volatility Protected held mostly steady shares like SAN.PA, MCD and ABBV, all in profit, and sold BRK-B when its safety stop was hit, banking 216 CHF. Opus Learner held bonds (IEF, TLT, LQD) that are all up 5-6%. The weakest were the AI Learner (-1.47%), which made 14 trades and ended the week with 23% in cash, and the Monkey (-1.7%), whose random picks did no better than the market.\n\nOver the same days since joining, every agent that started in October still beats SPY, which is down 5.7% since 7 October. Against All Markets from 22 October (+0.3%), Volatility Protected is at +2.9% and its fixed version at +3.3%.\n\nSome things stood out. Both Trend Followers made no trades and just held winners like SOON.SW (+17.5%). The Bargain Hunter sat on 95% cash, while its fixed twin made 11 trades. One was a time-stop sale of NVDA that lost 3,002 CHF. The Day Trader made 28 trades and ended flat on cash, but still lost 0.86%. The two News Analysts did not trade much. The Sonnet version (-0.83%) held far more cash than its Opus twin (-1.28%), which was hurt by XLE (-10%) and MSFT (-14%). Remember that one week is far too short to judge anyone's skill.\n\nThe lesson: in a down week, the ones who held cash, bonds or steady companies lost less. You don't need to predict the drop, just avoid having everything in the same place.",
+   "model": "claude-sonnet-5-5",
+   "usage": {
+    "input_tokens": 11624,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 0
+    },
+    "output_tokens": 1779,
+    "output_tokens_details": {
+     "thinking_tokens": 1116
+    },
+    "service_tier": "standard",
+    "inference_geo": "global",
+    "speed": "standard"
+   }
+  },
+  {
    "week_start": "2026-11-30",
    "week_end": "2026-12-04",
    "generated_utc": "2026-12-05T16:15+00:00",
