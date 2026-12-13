@@ -11,7 +11,7 @@ import news
 from data_manager import load_market_data
 from engine import journal
 from engine.simulator import Simulator, build_accounts
-from midday_news import midday_check
+from midday_news import midday_check, not_now
 from models import make_agent
 from tests.test_news_agent import fake_brief
 
@@ -384,3 +384,26 @@ class FinnhubQuoteTest(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class WhenTest(unittest.TestCase):
+    """GitHub's timetable starts the run hours late: only a start while New
+    York has been open a while may run the check."""
+
+    def at(self, when):
+        return not_now(pd.Timestamp(when, tz="UTC"))
+
+    def test_on_time(self):
+        self.assertIsNone(self.at("2026-12-08 15:37"))    # 10:37 New York
+
+    def test_before_new_york_opens(self):
+        # 2 Dec 2026: GitHub started it at 07:37 New York. Europe was
+        # open, New York was not.
+        self.assertIn("not been open", self.at("2026-12-02 12:37"))
+        self.assertIn("not been open", self.at("2026-12-11 08:15"))
+        self.assertIn("not been open", self.at("2026-12-11 14:45"))
+        self.assertIsNone(self.at("2026-12-11 15:00"))     # 10:00 New York
+
+    def test_after_the_close_and_weekends(self):
+        self.assertIn("closed", self.at("2026-12-09 00:55"))
+        self.assertIn("not a trading day", self.at("2026-12-12 07:11"))

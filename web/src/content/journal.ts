@@ -18,6 +18,10 @@ export interface Entry {
 
 export const JOURNAL: Entry[] = [
   {
+    date: "2026-12-13", tag: "Agents", title: "The midday check waits for New York",
+    text: "On 2 December GitHub started the News Analysts' midday check at 07:37 New York time, two hours before New York opened. The check ran with only European prices live, so last evening's US orders could not fill and no US share could trade, and the proper check at 10:37 then found the day already done. A start before 10:00 New York time now does nothing and leaves the day to the check on time.",
+  },
+  {
     date: "2026-12-06", tag: "Infrastructure", title: "The Day Trader minds its own clock",
     text: "On 2 December GitHub started the Day Trader's morning part at 06:44 New York time, more than three hours before the open. Waiting for the open and trading until 12:45 took longer than GitHub lets one step run, so GitHub stopped it at noon and an alert went out. Each part now stops by itself a little before that limit, saves the day so far and hands over to the next part, so an early start no longer breaks off or raises a false alarm.",
   },
