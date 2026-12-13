@@ -171,7 +171,8 @@ race between the two shows whether a smarter model trades better.
 It also checks once around midday (`midday_news.py`, workflow "Midday news
 check", weekdays 14:37 UTC, while New York and Europe are both open; a
 second start on the same day does nothing, so it never pays for two
-Claude calls). That run first fills last evening's orders at the morning's open (at the
+Claude calls, and a start before 10:00 New York time, which GitHub's
+timetable sometimes makes, waits for the next one). That run first fills last evening's orders at the morning's open (at the
 morning's exchange rate too), reads the news
 again with live prices and asks Claude whether anything changed. How a
 change trades depends on how fresh its market's price is:

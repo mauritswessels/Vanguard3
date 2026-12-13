@@ -315,6 +315,32 @@ def checked_today(saved: dict, now: pd.Timestamp) -> bool:
         .get("time", "").startswith(day) for a in news)
 
 
+#: The midday check runs once New York has been open this long (it opens
+#: at 09:30 there): it needs New York's live prices.
+NY_OPEN_FOR = pd.Timedelta(hours=10)
+
+
+def not_now(now: pd.Timestamp) -> str | None:
+    """Why a midday check started at ``now`` (UTC) should not run, or
+    ``None`` when it should.
+
+    GitHub's own timetable starts the run hours early or late. On 2 Dec
+    2026 it started at 07:37 New York time: the check ran before New York
+    had opened, with only European prices live (last evening's US orders
+    could not fill and nothing American could trade), and the check on
+    time at 10:37 then found the day done and stopped. A start before
+    10:00 New York now leaves the day to the next one."""
+    ny = now.tz_convert("America/New_York")
+    if ny.weekday() >= 5:
+        return "not a trading day"
+    if last_completed_session(now).date() == ny.date():
+        return "New York has closed: the evening run takes it from here"
+    if ny - ny.normalize() < NY_OPEN_FOR:
+        return ("New York has not been open long enough yet (the check "
+                "runs from 10:00 New York time)")
+    return None
+
+
 def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     parser.add_argument("--state", type=Path, default=config.PAPER_STATE_FILE)
@@ -328,11 +354,10 @@ def main() -> None:
     setup_logging(args.verbose)
 
     now = pd.Timestamp.now(tz="UTC")
-    ny = now.tz_convert("America/New_York")
     cutoff = last_completed_session(now)
-    if ny.weekday() >= 5 or cutoff.date() == ny.date():
-        logger.info("Not a trading day, or New York has closed: the evening "
-                    "run takes it from here")
+    why = not_now(now)
+    if why:
+        logger.info("No midday check: %s", why)
         return
     if not args.state.exists():
         logger.info("No paper accounts yet")
