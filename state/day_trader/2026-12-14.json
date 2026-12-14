@@ -204,36 +204,14 @@
    48.64
   ]
  },
- "held": {
-  "MCD": {
-   "quantity": 79,
-   "entry": 287.75,
-   "stop": 285.695,
-   "target": 291.86,
-   "time": "10:05"
-  },
-  "LIN": {
-   "quantity": 45,
-   "entry": 505.97,
-   "stop": 503.35,
-   "target": 511.21,
-   "time": "10:05"
-  },
-  "PEP": {
-   "quantity": 164,
-   "entry": 138.71,
-   "stop": 136.715,
-   "target": 142.7,
-   "time": "10:10"
-  }
- },
+ "held": {},
  "traded": [
   "MCD",
   "LIN",
   "PEP",
   "CAT"
  ],
- "realized_chf": -314.1806003707061,
+ "realized_chf": -448.94969068999126,
  "fills": [
   {
    "time": "10:05",
@@ -326,10 +304,46 @@
    "live": true,
    "pnl_chf": -314.18,
    "check": "Bought at 542.69 (10:10); stop 535.11, target 557.86; now 534.97"
+  },
+  {
+   "time": "15:20",
+   "ticker": "LIN",
+   "side": "SELL",
+   "quantity": 45,
+   "price": 503.26,
+   "fx": 0.8664500117301941,
+   "reason": "Stop: fell to 503.26, at or under the stop at 503.35 (the middle of the opening range)",
+   "live": true,
+   "pnl_chf": -127.41,
+   "check": "Bought at 505.97 (10:05); stop 503.35, target 511.21; now 503.26"
+  },
+  {
+   "time": "15:50",
+   "ticker": "MCD",
+   "side": "SELL",
+   "quantity": 79,
+   "price": 288.0,
+   "fx": 0.8666999936103821,
+   "reason": "Day's end: sold before the close, a day trader holds nothing overnight",
+   "live": true,
+   "pnl_chf": 0.99,
+   "check": "Bought at 287.75 (10:05); stop 285.69, target 291.86; now 288.00"
+  },
+  {
+   "time": "15:50",
+   "ticker": "PEP",
+   "side": "SELL",
+   "quantity": 164,
+   "price": 138.8,
+   "fx": 0.8666999936103821,
+   "reason": "Day's end: sold before the close, a day trader holds nothing overnight",
+   "live": true,
+   "pnl_chf": -8.35,
+   "check": "Bought at 138.71 (10:10); stop 136.72, target 142.70; now 138.80"
   }
  ],
- "checks": 34,
- "last_check": "2026-12-14T17:45:52.662549+00:00",
- "finished": false,
+ "checks": 71,
+ "last_check": "2026-12-14T20:50:52.613721+00:00",
+ "finished": true,
  "notes": []
 }
