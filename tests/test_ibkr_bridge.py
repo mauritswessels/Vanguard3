@@ -520,18 +520,33 @@ class StandInTest(unittest.TestCase):
                       said[-1])
 
     def test_the_home_exchange_settles_a_shared_name(self):
-        """"SAN" in euros is Sanofi in Paris and Santander in Madrid: the
-        listing on the ticker's own exchange is the one bought."""
-        ib = FakeIB(ambiguous={"SAN"})
-        contract, why = bridge.find_stock(ib, api, "SAN.PA")
+        """When IBKR knows a name on two exchanges, the listing on the
+        ticker's own exchange is the one bought."""
+        ib = FakeIB(ambiguous={"MC"})
+        contract, why = bridge.find_stock(ib, api, "MC.PA")
         self.assertEqual((contract.symbol, contract.primaryExchange,
-                          contract.exchange, why), ("SAN", "SBF", "SMART", ""))
+                          contract.exchange, why), ("MC", "SBF", "SMART", ""))
+
+    def test_sanofi_is_san1_in_paris(self):
+        """IBKR calls Sanofi in Paris "SAN1"; its "SAN" in euros is
+        Santander in Madrid, which must never be bought instead."""
+        self.assertEqual(bridge.ib_symbol("SAN.PA"), ("SAN1", "EUR", "SBF"))
+        self.assertEqual(bridge.universe_index()[("SAN1", "EUR")], "SAN.PA")
+
+        class OnlyMadrid(FakeIB):
+            def reqContractDetails(self, contract):
+                return [NS(contract=NS(symbol="SAN", currency="EUR",
+                                       exchange="SMART", secType="STK",
+                                       primaryExchange="BM"))]
+        contract, why = bridge.find_stock(OnlyMadrid(), api, "SAN.PA")
+        self.assertIsNone(contract)
+        self.assertIn("only elsewhere", why)
 
     def test_two_listings_on_the_same_exchange_are_not_guessed(self):
         class Twice(FakeIB):
             def reqContractDetails(self, contract):
                 return super().reqContractDetails(contract) * 2
-        contract, why = bridge.find_stock(Twice(), api, "SAN.PA")
+        contract, why = bridge.find_stock(Twice(), api, "MC.PA")
         self.assertIsNone(contract)
         self.assertIn("more than one market", why)
 
@@ -541,10 +556,10 @@ class StandInTest(unittest.TestCase):
                 if contract.exchange == "SMART":
                     return []
                 return super().reqContractDetails(contract)
-        contract, why = bridge.find_stock(OnlyDirect(), api, "SAN.PA")
-        self.assertEqual((contract.symbol, contract.exchange), ("SAN", "SBF"))
-        contract, why = bridge.find_stock(FakeIB(unknown={"SAN"}), api,
-                                          "SAN.PA")
+        contract, why = bridge.find_stock(OnlyDirect(), api, "MC.PA")
+        self.assertEqual((contract.symbol, contract.exchange), ("MC", "SBF"))
+        contract, why = bridge.find_stock(FakeIB(unknown={"MC"}), api,
+                                          "MC.PA")
         self.assertEqual((contract, why),
                          (None, "IBKR does not know this market"))
 

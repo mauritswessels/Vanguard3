@@ -97,21 +97,21 @@ def ib_symbol(ticker: str) -> tuple[str, str, str]:
         return symbol, currency, exchange
     for suffix, (exchange, currency) in EXCHANGES.items():
         if ticker.endswith(suffix):
-            return ticker[:-len(suffix)], currency, exchange
+            symbol = config.IBKR_SYMBOLS.get(ticker, ticker[:-len(suffix)])
+            return symbol, currency, exchange
     return ticker.replace("-", " "), config.WATCHLIST.get(ticker, "USD"), ""
 
 
 def find_stock(ib, api, ticker: str):
     """IBKR's contract for a watchlist ticker, and why when there is none.
 
-    Asks IBKR for every match and keeps the share listed on the ticker's
-    own home exchange. The plain lookup used before gave up as soon as
-    IBKR answered with more than one match (a short name such as "SAN" in
-    euros fits Sanofi in Paris and Santander in Madrid), and SAN.PA was
-    refused every morning from 25 Nov 2026. When the smart-routed lookup
-    finds nothing, the home exchange is asked directly. If more than one
-    share is still left, nothing is guessed: the order is skipped and the
-    log names what IBKR offered."""
+    Asks IBKR for every match and keeps only shares listed on the
+    ticker's own home exchange, so a share elsewhere with the same name is
+    never bought by mistake. When the smart-routed lookup finds nothing,
+    the home exchange is asked directly. If more than one share is still
+    left, nothing is guessed: the order is skipped and the log names what
+    IBKR offered. A share IBKR names differently from Yahoo is listed in
+    ``config.IBKR_SYMBOLS`` (Sanofi is "SAN1" in Paris)."""
     symbol, currency, exchange = ib_symbol(ticker)
 
     def ask(where: str) -> list:
@@ -122,12 +122,11 @@ def find_stock(ib, api, ticker: str):
     found, routing = ask("SMART"), "SMART"
     if not found and exchange:
         found, routing = ask(exchange), exchange
-    shares = [c for c in found if getattr(c, "secType", "STK") == "STK"]
-    if len(shares) > 1:
-        # Only then filter on the exchange: a single answer is taken as
-        # IBKR gives it, as the plain lookup did.
-        shares = [c for c in shares if exchange
-                  and exchange in (c.primaryExchange, c.exchange)]
+    # A share from another exchange is never taken, even as the only
+    # answer: "SAN" in euros is Santander in Madrid, not Sanofi in Paris.
+    shares = [c for c in found if getattr(c, "secType", "STK") == "STK"
+              and (not exchange
+                   or exchange in (c.primaryExchange, c.exchange))]
     if len(shares) == 1:
         contract = shares[0]
         # Smart routing lets IBKR pick the best venue; a share only the
@@ -136,10 +135,11 @@ def find_stock(ib, api, ticker: str):
         return contract, ""
     if not found:
         return None, "IBKR does not know this market"
-    if not shares:
-        return None, "IBKR knows this name, but not as a share"
     offered = ", ".join(sorted(
         f"{c.symbol} on {c.primaryExchange or c.exchange}" for c in found))
+    if not shares:
+        return None, ("IBKR knows this name only elsewhere or not as a "
+                      f"share: {offered}")
     return None, f"IBKR offers more than one market by this name: {offered}"
 
 
