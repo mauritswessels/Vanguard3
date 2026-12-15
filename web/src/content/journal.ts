@@ -18,6 +18,10 @@ export interface Entry {
 
 export const JOURNAL: Entry[] = [
   {
+    date: "2026-12-15", tag: "Infrastructure", title: "Sanofi reaches the broker", pending: true,
+    text: "From 25 November the Team Manager held the French drug maker Sanofi (SAN.PA), but every morning Interactive Brokers turned down the copy of that buy, along with the euros bought to pay for it, so the real paper account sat about 5% short of the simulation. The broker calls Sanofi in Paris \"SAN1\", and its \"SAN\" in euros is a Spanish bank, Santander. The bridge now uses the broker's name for Sanofi, and a list in the settings holds any other share the broker names differently. From Wednesday 16 December the morning run buys Sanofi like the other European shares.",
+  },
+  {
     date: "2026-12-13", tag: "Agents", title: "The midday check waits for New York",
     text: "On 2 December GitHub started the News Analysts' midday check at 07:37 New York time, two hours before New York opened. The check ran with only European prices live, so last evening's US orders could not fill and no US share could trade, and the proper check at 10:37 then found the day already done. A start before 10:00 New York time now does nothing and leaves the day to the check on time.",
   },
@@ -26,8 +30,8 @@ export const JOURNAL: Entry[] = [
     text: "On 2 December GitHub started the Day Trader's morning part at 06:44 New York time, more than three hours before the open. Waiting for the open and trading until 12:45 took longer than GitHub lets one step run, so GitHub stopped it at noon and an alert went out. Each part now stops by itself a little before that limit, saves the day so far and hands over to the next part, so an early start no longer breaks off or raises a false alarm.",
   },
   {
-    date: "2026-12-04", tag: "Infrastructure", title: "Sanofi reaches the broker", pending: true,
-    text: "From 25 November the Team Manager held the French drug maker Sanofi (SAN.PA), but every morning Interactive Brokers turned down the copy of that buy, along with the euros bought to pay for it, so the real paper account sat about 5% short of the simulation. The short name \"SAN\" fits more than one company, and the bridge gave up instead of picking the Paris listing. It now asks the broker for every match and keeps the one on the share's own exchange, and it no longer buys currency for a share the broker cannot find. From Monday 7 December the morning run buys Sanofi like the other European shares.",
+    date: "2026-12-04", tag: "Infrastructure", title: "A first try at Sanofi",
+    text: "From 25 November the Team Manager held the French drug maker Sanofi (SAN.PA), but every morning Interactive Brokers turned down the copy of that buy, along with the euros bought to pay for it, so the real paper account sat about 5% short of the simulation. The short name \"SAN\" fits more than one company, and the bridge gave up instead of picking the Paris listing. It now asks the broker for every match and keeps the one on the share's own exchange, and it no longer buys currency for a share the broker cannot find. That was not yet enough: the broker still could not find Sanofi (see 15 December).",
   },
   {
     date: "2026-11-29", tag: "Agents", title: "A holiday no longer costs a trade",

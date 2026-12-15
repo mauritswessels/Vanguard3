@@ -318,6 +318,14 @@ OWNER_MIX = {
     },
 }
 
+# Shares IBKR knows under another name than Yahoo's. Yahoo ticker -> IBKR
+# symbol, on the exchange the ticker's ending names. IBKR calls Sanofi in
+# Paris "SAN1"; its "SAN" in euros is Banco Santander in Madrid (checked on
+# the paper account, 15 Dec 2026).
+IBKR_SYMBOLS = {
+    "SAN.PA": "SAN1",
+}
+
 # IBKR does not sell US-listed funds to Swiss and EU private investors (they
 # have no KID, the key information sheet). The IBKR copy holds a European
 # version of the same fund instead; the agents keep trading the US funds.
