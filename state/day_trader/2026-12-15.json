@@ -208,8 +208,8 @@
  "traded": [],
  "realized_chf": 0.0,
  "fills": [],
- "checks": 10,
- "last_check": "2026-12-15T15:45:52.685135+00:00",
+ "checks": 64,
+ "last_check": "2026-12-15T20:15:53.078591+00:00",
  "finished": false,
  "notes": []
 }
