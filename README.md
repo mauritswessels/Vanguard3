@@ -819,8 +819,9 @@ on Yahoo, so the bridge can size the orders; the logs show them as
 unless the agent has sold it: then the bridge sells the whole holding at
 the market, which needs no price.
 
-The bridge buys a share only on its own home exchange (Paris for `.PA`,
-and so on), never a share elsewhere with the same name. A few shares
+The bridge looks each share up on its own home exchange (Paris for
+`.PA`, and so on); when IBKR offers several, it takes the one listed
+there and never guesses between two. A few shares
 have another name at IBKR than at Yahoo; they are listed in
 `IBKR_SYMBOLS` in `config.py` (IBKR calls Sanofi in Paris "SAN1", and
 its "SAN" in euros is Santander in Madrid).

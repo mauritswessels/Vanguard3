@@ -529,18 +529,12 @@ class StandInTest(unittest.TestCase):
 
     def test_sanofi_is_san1_in_paris(self):
         """IBKR calls Sanofi in Paris "SAN1"; its "SAN" in euros is
-        Santander in Madrid, which must never be bought instead."""
+        Santander in Madrid."""
         self.assertEqual(bridge.ib_symbol("SAN.PA"), ("SAN1", "EUR", "SBF"))
         self.assertEqual(bridge.universe_index()[("SAN1", "EUR")], "SAN.PA")
-
-        class OnlyMadrid(FakeIB):
-            def reqContractDetails(self, contract):
-                return [NS(contract=NS(symbol="SAN", currency="EUR",
-                                       exchange="SMART", secType="STK",
-                                       primaryExchange="BM"))]
-        contract, why = bridge.find_stock(OnlyMadrid(), api, "SAN.PA")
-        self.assertIsNone(contract)
-        self.assertIn("only elsewhere", why)
+        contract, why = bridge.find_stock(FakeIB(), api, "SAN.PA")
+        self.assertEqual((contract.symbol, contract.primaryExchange),
+                         ("SAN1", "SBF"))
 
     def test_two_listings_on_the_same_exchange_are_not_guessed(self):
         class Twice(FakeIB):

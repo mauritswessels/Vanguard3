@@ -105,9 +105,8 @@ def ib_symbol(ticker: str) -> tuple[str, str, str]:
 def find_stock(ib, api, ticker: str):
     """IBKR's contract for a watchlist ticker, and why when there is none.
 
-    Asks IBKR for every match and keeps only shares listed on the
-    ticker's own home exchange, so a share elsewhere with the same name is
-    never bought by mistake. When the smart-routed lookup finds nothing,
+    Asks IBKR for every match on the ticker's own home exchange; when
+    IBKR answers with several, keeps the one listed there. When the smart-routed lookup finds nothing,
     the home exchange is asked directly. If more than one share is still
     left, nothing is guessed: the order is skipped and the log names what
     IBKR offered. A share IBKR names differently from Yahoo is listed in
@@ -122,11 +121,13 @@ def find_stock(ib, api, ticker: str):
     found, routing = ask("SMART"), "SMART"
     if not found and exchange:
         found, routing = ask(exchange), exchange
-    # A share from another exchange is never taken, even as the only
-    # answer: "SAN" in euros is Santander in Madrid, not Sanofi in Paris.
-    shares = [c for c in found if getattr(c, "secType", "STK") == "STK"
-              and (not exchange
-                   or exchange in (c.primaryExchange, c.exchange))]
+    shares = [c for c in found if getattr(c, "secType", "STK") == "STK"]
+    if len(shares) > 1:
+        # Only then filter on the exchange. The request already names the
+        # home exchange, so IBKR's single answer is taken as it is: its
+        # exchange codes can differ a little from ours (IBIS and IBIS2).
+        shares = [c for c in shares if exchange
+                  and exchange in (c.primaryExchange, c.exchange)]
     if len(shares) == 1:
         contract = shares[0]
         # Smart routing lets IBKR pick the best venue; a share only the
