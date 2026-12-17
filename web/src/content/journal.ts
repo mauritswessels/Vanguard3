@@ -18,8 +18,8 @@ export interface Entry {
 
 export const JOURNAL: Entry[] = [
   {
-    date: "2026-12-15", tag: "Infrastructure", title: "Sanofi reaches the broker", pending: true,
-    text: "From 25 November the Team Manager held the French drug maker Sanofi (SAN.PA), but every morning Interactive Brokers turned down the copy of that buy, along with the euros bought to pay for it, so the real paper account sat about 5% short of the simulation. The broker calls Sanofi in Paris \"SAN1\", and its \"SAN\" in euros is a Spanish bank, Santander. The bridge now uses the broker's name for Sanofi, and a list in the settings holds any other share the broker names differently. From Wednesday 16 December the morning run buys Sanofi like the other European shares.",
+    date: "2026-12-15", tag: "Infrastructure", title: "Sanofi reaches the broker",
+    text: "From 25 November the Team Manager held the French drug maker Sanofi (SAN.PA), but every morning Interactive Brokers turned down the copy of that buy, along with the euros bought to pay for it, so the real paper account sat about 5% short of the simulation. The broker calls Sanofi in Paris \"SAN1\", and its \"SAN\" in euros is a Spanish bank, Santander. The bridge now uses the broker's name for Sanofi, and a list in the settings holds any other share the broker names differently. On 16 December the morning run bought Sanofi like the other European shares.",
   },
   {
     date: "2026-12-13", tag: "Agents", title: "The midday check waits for New York",
