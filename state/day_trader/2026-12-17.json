@@ -1,0 +1,396 @@
+{
+ "day": "2026-12-17",
+ "equity": 98926.66,
+ "source": "live",
+ "ranges": {
+  "AAPL": [
+   324.96,
+   327.555
+  ],
+  "MSFT": [
+   429.955,
+   437.02
+  ],
+  "NVDA": [
+   129.2925,
+   135.08
+  ],
+  "GOOGL": [
+   270.91,
+   276.27
+  ],
+  "AMZN": [
+   253.87,
+   257.4
+  ],
+  "META": [
+   687.5,
+   712.45
+  ],
+  "AVGO": [
+   366.5575,
+   382.09
+  ],
+  "TSLA": [
+   371.08,
+   380.63
+  ],
+  "ORCL": [
+   115.795,
+   119.05
+  ],
+  "ADBE": [
+   199.8955,
+   202.76
+  ],
+  "CRM": [
+   155.825,
+   158.35
+  ],
+  "AMD": [
+   470.265,
+   487.8
+  ],
+  "CSCO": [
+   120.235,
+   122.95
+  ],
+  "INTC": [
+   54.8625,
+   57.51
+  ],
+  "QCOM": [
+   161.03,
+   166.015
+  ],
+  "TXN": [
+   279.11,
+   284.78
+  ],
+  "IBM": [
+   264.66,
+   270.05
+  ],
+  "NFLX": [
+   59.43,
+   60.1
+  ],
+  "DIS": [
+   124.955,
+   126.38
+  ],
+  "BRK-B": [
+   555.01,
+   560.5
+  ],
+  "JPM": [
+   293.83,
+   296.13
+  ],
+  "V": [
+   416.3856,
+   420.62
+  ],
+  "MA": [
+   637.92,
+   643.52
+  ],
+  "BAC": [
+   45.065,
+   45.43
+  ],
+  "GS": [
+   804.0624,
+   813.78
+  ],
+  "UNH": [
+   337.168,
+   342.03
+  ],
+  "LLY": [
+   1316.0098,
+   1330.0
+  ],
+  "JNJ": [
+   250.31,
+   252.8
+  ],
+  "ABBV": [
+   280.06,
+   284.37
+  ],
+  "MRK": [
+   135.7,
+   139.69
+  ],
+  "PFE": [
+   25.46,
+   25.6777
+  ],
+  "TMO": [
+   701.02,
+   711.23
+  ],
+  "ABT": [
+   102.59,
+   104.01
+  ],
+  "PG": [
+   170.45,
+   172.21
+  ],
+  "KO": [
+   91.8,
+   92.8279
+  ],
+  "PEP": [
+   134.83,
+   136.58
+  ],
+  "WMT": [
+   118.282,
+   119.05
+  ],
+  "COST": [
+   1008.34,
+   1015.37
+  ],
+  "HD": [
+   323.23,
+   327.76
+  ],
+  "MCD": [
+   274.8,
+   278.0
+  ],
+  "NKE": [
+   33.5014,
+   34.1
+  ],
+  "XOM": [
+   148.03,
+   150.02
+  ],
+  "CVX": [
+   194.45,
+   196.28
+  ],
+  "CAT": [
+   557.4,
+   564.0
+  ],
+  "GE": [
+   320.97,
+   325.21
+  ],
+  "HON": [
+   215.0,
+   218.28
+  ],
+  "BA": [
+   150.0,
+   152.84
+  ],
+  "LIN": [
+   488.425,
+   491.99
+  ],
+  "T": [
+   22.25,
+   22.48
+  ],
+  "VZ": [
+   47.43,
+   47.86
+  ]
+ },
+ "held": {
+  "CAT": {
+   "quantity": 40,
+   "entry": 564.7,
+   "stop": 560.7,
+   "target": 572.7,
+   "time": "10:05"
+  },
+  "GE": {
+   "quantity": 69,
+   "entry": 326.47,
+   "stop": 323.09,
+   "target": 333.23,
+   "time": "10:05"
+  },
+  "GOOGL": {
+   "quantity": 82,
+   "entry": 276.4,
+   "stop": 273.59,
+   "target": 282.02,
+   "time": "10:40"
+  },
+  "TXN": {
+   "quantity": 79,
+   "entry": 285.94,
+   "stop": 281.945,
+   "target": 293.93,
+   "time": "11:25"
+  }
+ },
+ "traded": [
+  "ORCL",
+  "CAT",
+  "GE",
+  "JPM",
+  "GOOGL",
+  "TXN"
+ ],
+ "realized_chf": -312.5397075408764,
+ "fills": [
+  {
+   "time": "10:05",
+   "ticker": "ORCL",
+   "side": "BUY",
+   "quantity": 190,
+   "price": 119.41,
+   "fx": 0.8704699873924255,
+   "reason": "Breakout: 119.41 is above the opening range (115.80 to 119.05), the share is up +6.2% on the day and SPY is above its open",
+   "check": "Opening range 115.80 to 119.05; price 119.41 at 10:05 New York; stop 117.42, target 123.38",
+   "live": true,
+   "details": {
+    "range_low": 115.795,
+    "range_high": 119.05,
+    "stop": 117.4225,
+    "target": 123.385,
+    "day_move": 0.06218,
+    "spy_move": 0.02168,
+    "lead_on_spy": 0.0405
+   }
+  },
+  {
+   "time": "10:05",
+   "ticker": "CAT",
+   "side": "BUY",
+   "quantity": 40,
+   "price": 564.7,
+   "fx": 0.8704699873924255,
+   "reason": "Breakout: 564.70 is above the opening range (557.40 to 564.00), the share is up +3.7% on the day and SPY is above its open",
+   "check": "Opening range 557.40 to 564.00; price 564.70 at 10:05 New York; stop 560.70, target 572.70",
+   "live": true,
+   "details": {
+    "range_low": 557.4,
+    "range_high": 564.0,
+    "stop": 560.7,
+    "target": 572.7,
+    "day_move": 0.03685,
+    "spy_move": 0.02168,
+    "lead_on_spy": 0.01517
+   }
+  },
+  {
+   "time": "10:05",
+   "ticker": "GE",
+   "side": "BUY",
+   "quantity": 69,
+   "price": 326.47,
+   "fx": 0.8704699873924255,
+   "reason": "Breakout: 326.47 is above the opening range (320.97 to 325.21), the share is up +2.0% on the day and SPY is above its open",
+   "check": "Opening range 320.97 to 325.21; price 326.47 at 10:05 New York; stop 323.09, target 333.23",
+   "live": true,
+   "details": {
+    "range_low": 320.97,
+    "range_high": 325.21,
+    "stop": 323.09,
+    "target": 333.23,
+    "day_move": 0.01958,
+    "spy_move": 0.02168,
+    "lead_on_spy": -0.00209
+   }
+  },
+  {
+   "time": "10:05",
+   "ticker": "JPM",
+   "side": "BUY",
+   "quantity": 76,
+   "price": 296.51,
+   "fx": 0.8704699873924255,
+   "reason": "Breakout: 296.51 is above the opening range (293.83 to 296.13), the share is up +1.5% on the day and SPY is above its open",
+   "check": "Opening range 293.83 to 296.13; price 296.51 at 10:05 New York; stop 294.98, target 299.57",
+   "live": true,
+   "details": {
+    "range_low": 293.83,
+    "range_high": 296.13,
+    "stop": 294.98,
+    "target": 299.57,
+    "day_move": 0.01541,
+    "spy_move": 0.02168,
+    "lead_on_spy": -0.00627
+   }
+  },
+  {
+   "time": "10:40",
+   "ticker": "ORCL",
+   "side": "SELL",
+   "quantity": 190,
+   "price": 117.06,
+   "fx": 0.8696200251579285,
+   "reason": "Stop: fell to 117.06, at or under the stop at 117.42 (the middle of the opening range)",
+   "live": true,
+   "pnl_chf": -438.93,
+   "check": "Bought at 119.41 (10:05); stop 117.42, target 123.39; now 117.06"
+  },
+  {
+   "time": "10:40",
+   "ticker": "GOOGL",
+   "side": "BUY",
+   "quantity": 82,
+   "price": 276.4,
+   "fx": 0.8696200251579285,
+   "reason": "Breakout: 276.40 is above the opening range (270.91 to 276.27), the share is up +3.9% on the day and SPY is above its open",
+   "check": "Opening range 270.91 to 276.27; price 276.40 at 10:40 New York; stop 273.59, target 282.02",
+   "live": true,
+   "details": {
+    "range_low": 270.91,
+    "range_high": 276.27,
+    "stop": 273.59,
+    "target": 282.02,
+    "day_move": 0.0391,
+    "spy_move": 0.02206,
+    "lead_on_spy": 0.01703
+   }
+  },
+  {
+   "time": "11:25",
+   "ticker": "JPM",
+   "side": "SELL",
+   "quantity": 76,
+   "price": 299.7,
+   "fx": 0.8681399822235107,
+   "reason": "Target: rose to 299.70, at or over the target at 299.57 (twice the risk taken)",
+   "live": true,
+   "pnl_chf": 126.39,
+   "check": "Bought at 296.51 (10:05); stop 294.98, target 299.57; now 299.70"
+  },
+  {
+   "time": "11:25",
+   "ticker": "TXN",
+   "side": "BUY",
+   "quantity": 79,
+   "price": 285.94,
+   "fx": 0.8681399822235107,
+   "reason": "Breakout: 285.94 is above the opening range (279.11 to 284.78), the share is up +4.6% on the day and SPY is above its open",
+   "check": "Opening range 279.11 to 284.78; price 285.94 at 11:25 New York; stop 281.94, target 293.93",
+   "live": true,
+   "details": {
+    "range_low": 279.11,
+    "range_high": 284.78,
+    "stop": 281.945,
+    "target": 293.93,
+    "day_move": 0.0464,
+    "spy_move": 0.02587,
+    "lead_on_spy": 0.02053
+   }
+  }
+ ],
+ "checks": 34,
+ "last_check": "2026-12-17T17:45:52.623794+00:00",
+ "finished": false,
+ "notes": []
+}
