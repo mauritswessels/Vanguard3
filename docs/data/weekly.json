@@ -1,6 +1,29 @@
 {
  "reports": [
   {
+   "week_start": "2026-12-14",
+   "week_end": "2026-12-18",
+   "generated_utc": "2026-12-19T13:01+00:00",
+   "text": "Stocks rallied hard this week as worries about AI eased, and the S&P 500 fund (SPY) gained 3.9%. Buy & Hold All Markets rose 1.8%. Most agents with lots of cash or defensive holdings gained less than that.\n\nThe Trend Follower did best among the real strategies at +3.5%. It kept riding shares already going up, such as the Swiss stock SOON.SW (+21%), and swapped UNH for DIS. Since 22 October it is up 4.9% against 2.1% for Buy & Hold All Markets. The Monkey, whose picks are random, topped the table at +4.4%, so the luck yardstick beat nearly every strategy. The weakest were both Volatility Protected agents (-0.4% and -0.1%). Their safety stops sold winners like COST and ABBV, and the new breakout buys, GIVN.SW and SIKA.SW, started slightly down.\n\nBargain Hunter gained just 0.04%. It sold CRM on Monday after a 13% loss, then sat 100% in cash with nothing cheap enough to buy, so it missed the rally. Its \"fixed\" twin bought oil shares CVX and XOM plus PFE and made 1.3%. The Day Trader made 38 trades but ended flat in cash, +0.5% for the week.\n\nThe News Analyst (+0.2%) kept 66% in cash because it saw a hawkish central bank, yields near 5% and widening credit spreads. Its stronger Opus twin made +0.8%, with only 12.5% in cash, and added Treasuries (IEF) and the chip maker AVGO. The AI Learner made 1.7% while holding 22% in cash.\n\nSince the start, almost everyone is ahead of SPY, which is down 2.1% since 7 October. This week was the reverse, with SPY ahead of most of them. One week is far too short to judge anyone's skill.\n\nThe lesson is that safety has a price. Cash and cautious picks protect you when markets fall but lag when they jump, so it's wise to ask what you are giving up for the protection.",
+   "model": "claude-sonnet-5-5",
+   "usage": {
+    "input_tokens": 11735,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 0
+    },
+    "output_tokens": 1606,
+    "output_tokens_details": {
+     "thinking_tokens": 919
+    },
+    "service_tier": "standard",
+    "inference_geo": "global",
+    "speed": "standard"
+   }
+  },
+  {
    "week_start": "2026-12-07",
    "week_end": "2026-12-11",
    "generated_utc": "2026-12-12T22:59+00:00",
