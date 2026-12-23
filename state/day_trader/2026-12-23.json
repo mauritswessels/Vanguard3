@@ -204,43 +204,14 @@
    51.04
   ]
  },
- "held": {
-  "NFLX": {
-   "quantity": 357,
-   "entry": 64.18,
-   "stop": 63.75,
-   "target": 65.04,
-   "time": "10:05"
-  },
-  "CSCO": {
-   "quantity": 173,
-   "entry": 132.16,
-   "stop": 131.02,
-   "target": 134.44,
-   "time": "10:10"
-  },
-  "MA": {
-   "quantity": 34,
-   "entry": 673.74,
-   "stop": 672.1118,
-   "target": 676.9965,
-   "time": "10:10"
-  },
-  "GE": {
-   "quantity": 65,
-   "entry": 352.09,
-   "stop": 349.6375,
-   "target": 356.995,
-   "time": "10:15"
-  }
- },
+ "held": {},
  "traded": [
   "NFLX",
   "CSCO",
   "MA",
   "GE"
  ],
- "realized_chf": 0.0,
+ "realized_chf": -10.051122500837664,
  "fills": [
   {
    "time": "10:05",
@@ -321,10 +292,58 @@
     "spy_move": 0.00224,
     "lead_on_spy": 0.00978
    }
+  },
+  {
+   "time": "15:50",
+   "ticker": "CSCO",
+   "side": "SELL",
+   "quantity": 173,
+   "price": 131.74,
+   "fx": 0.865339994430542,
+   "reason": "Day's end: sold before the close, a day trader holds nothing overnight",
+   "live": true,
+   "pnl_chf": -122.22,
+   "check": "Bought at 132.16 (10:10); stop 131.02, target 134.44; now 131.74"
+  },
+  {
+   "time": "15:50",
+   "ticker": "GE",
+   "side": "SELL",
+   "quantity": 65,
+   "price": 355.71,
+   "fx": 0.865339994430542,
+   "reason": "Day's end: sold before the close, a day trader holds nothing overnight",
+   "live": true,
+   "pnl_chf": 142.66,
+   "check": "Bought at 352.09 (10:15); stop 349.64, target 357.00; now 355.71"
+  },
+  {
+   "time": "15:50",
+   "ticker": "MA",
+   "side": "SELL",
+   "quantity": 34,
+   "price": 674.27,
+   "fx": 0.865339994430542,
+   "reason": "Day's end: sold before the close, a day trader holds nothing overnight",
+   "live": true,
+   "pnl_chf": -43.91,
+   "check": "Bought at 673.74 (10:10); stop 672.11, target 677.00; now 674.27"
+  },
+  {
+   "time": "15:50",
+   "ticker": "NFLX",
+   "side": "SELL",
+   "quantity": 357,
+   "price": 64.46,
+   "fx": 0.865339994430542,
+   "reason": "Day's end: sold before the close, a day trader holds nothing overnight",
+   "live": true,
+   "pnl_chf": 13.41,
+   "check": "Bought at 64.18 (10:05); stop 63.75, target 65.04; now 64.46"
   }
  ],
- "checks": 34,
- "last_check": "2026-12-23T17:45:52.564690+00:00",
- "finished": false,
+ "checks": 71,
+ "last_check": "2026-12-23T20:50:52.632100+00:00",
+ "finished": true,
  "notes": []
 }
