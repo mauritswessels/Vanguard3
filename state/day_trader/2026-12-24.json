@@ -204,36 +204,7 @@
    51.305
   ]
  },
- "held": {
-  "CSCO": {
-   "quantity": 173,
-   "entry": 132.79,
-   "stop": 131.9877,
-   "target": 134.3947,
-   "time": "10:05"
-  },
-  "V": {
-   "quantity": 51,
-   "entry": 446.39,
-   "stop": 444.135,
-   "target": 450.8999,
-   "time": "10:05"
-  },
-  "UNH": {
-   "quantity": 65,
-   "entry": 350.16,
-   "stop": 347.74,
-   "target": 355.0,
-   "time": "10:05"
-  },
-  "IBM": {
-   "quantity": 81,
-   "entry": 284.95,
-   "stop": 282.3775,
-   "target": 290.095,
-   "time": "11:40"
-  }
- },
+ "held": {},
  "traded": [
   "CSCO",
   "TXN",
@@ -241,7 +212,7 @@
   "UNH",
   "IBM"
  ],
- "realized_chf": -199.26603230708497,
+ "realized_chf": -388.06361967269186,
  "fills": [
   {
    "time": "10:05",
@@ -354,10 +325,58 @@
     "spy_move": 0.00693,
     "lead_on_spy": 0.01046
    }
+  },
+  {
+   "time": "12:50",
+   "ticker": "CSCO",
+   "side": "SELL",
+   "quantity": 173,
+   "price": 132.61,
+   "fx": 0.8621500134468079,
+   "reason": "Day's end: sold before the close, a day trader holds nothing overnight",
+   "live": true,
+   "pnl_chf": -51.66,
+   "check": "Bought at 132.79 (10:05); stop 131.99, target 134.39; now 132.61"
+  },
+  {
+   "time": "12:50",
+   "ticker": "IBM",
+   "side": "SELL",
+   "quantity": 81,
+   "price": 284.62,
+   "fx": 0.8621500134468079,
+   "reason": "Day's end: sold before the close, a day trader holds nothing overnight",
+   "live": true,
+   "pnl_chf": -62.97,
+   "check": "Bought at 284.95 (11:40); stop 282.38, target 290.10; now 284.62"
+  },
+  {
+   "time": "12:50",
+   "ticker": "UNH",
+   "side": "SELL",
+   "quantity": 65,
+   "price": 349.7,
+   "fx": 0.8621500134468079,
+   "reason": "Day's end: sold before the close, a day trader holds nothing overnight",
+   "live": true,
+   "pnl_chf": -50.4,
+   "check": "Bought at 350.16 (10:05); stop 347.74, target 355.00; now 349.70"
+  },
+  {
+   "time": "12:50",
+   "ticker": "V",
+   "side": "SELL",
+   "quantity": 51,
+   "price": 446.41,
+   "fx": 0.8621500134468079,
+   "reason": "Day's end: sold before the close, a day trader holds nothing overnight",
+   "live": true,
+   "pnl_chf": -23.77,
+   "check": "Bought at 446.39 (10:05); stop 444.13, target 450.90; now 446.41"
   }
  ],
- "checks": 34,
- "last_check": "2026-12-24T17:45:52.619441+00:00",
- "finished": false,
+ "checks": 35,
+ "last_check": "2026-12-24T17:50:52.729709+00:00",
+ "finished": true,
  "notes": []
 }
