@@ -204,44 +204,16 @@
    51.68
   ]
  },
- "held": {
-  "NKE": {
-   "quantity": 681,
-   "entry": 33.67,
-   "stop": 33.2437,
-   "target": 34.5225,
-   "time": "10:15"
-  },
-  "INTC": {
-   "quantity": 401,
-   "entry": 57.19,
-   "stop": 56.3675,
-   "target": 58.835,
-   "time": "10:15"
-  },
-  "JNJ": {
-   "quantity": 88,
-   "entry": 259.06,
-   "stop": 258.34,
-   "target": 260.5,
-   "time": "10:20"
-  },
-  "KO": {
-   "quantity": 241,
-   "entry": 95.11,
-   "stop": 94.58,
-   "target": 96.17,
-   "time": "11:35"
-  }
- },
+ "held": {},
  "traded": [
   "NKE",
   "INTC",
   "JNJ",
   "TMO",
-  "KO"
+  "KO",
+  "CVX"
  ],
- "realized_chf": -110.43698358557594,
+ "realized_chf": 230.8431151876648,
  "fills": [
   {
    "time": "10:15",
@@ -354,10 +326,90 @@
     "spy_move": -0.00465,
     "lead_on_spy": 0.0157
    }
+  },
+  {
+   "time": "14:30",
+   "ticker": "JNJ",
+   "side": "SELL",
+   "quantity": 88,
+   "price": 260.6,
+   "fx": 0.8645700216293335,
+   "reason": "Target: rose to 260.60, at or over the target at 260.50 (twice the risk taken)",
+   "live": true,
+   "pnl_chf": 85.95,
+   "check": "Bought at 259.06 (10:20); stop 258.34, target 260.50; now 260.60"
+  },
+  {
+   "time": "14:30",
+   "ticker": "CVX",
+   "side": "BUY",
+   "quantity": 107,
+   "price": 212.67,
+   "fx": 0.8645700216293335,
+   "reason": "Breakout: 212.67 is above the opening range (210.34 to 211.94), the share is up +1.4% on the day and SPY is above its open",
+   "check": "Opening range 210.34 to 211.94; price 212.67 at 14:30 New York; stop 211.14, target 215.73",
+   "live": true,
+   "details": {
+    "range_low": 210.3434,
+    "range_high": 211.935,
+    "stop": 211.1392,
+    "target": 215.7316,
+    "day_move": 0.01402,
+    "spy_move": -0.00196,
+    "lead_on_spy": 0.01598
+   }
+  },
+  {
+   "time": "15:50",
+   "ticker": "CVX",
+   "side": "SELL",
+   "quantity": 107,
+   "price": 212.98,
+   "fx": 0.8653799891471863,
+   "reason": "Day's end: sold before the close, a day trader holds nothing overnight",
+   "live": true,
+   "pnl_chf": 15.56,
+   "check": "Bought at 212.67 (14:30); stop 211.14, target 215.73; now 212.98"
+  },
+  {
+   "time": "15:50",
+   "ticker": "INTC",
+   "side": "SELL",
+   "quantity": 401,
+   "price": 58.02,
+   "fx": 0.8653799891471863,
+   "reason": "Day's end: sold before the close, a day trader holds nothing overnight",
+   "live": true,
+   "pnl_chf": 283.81,
+   "check": "Bought at 57.19 (10:15); stop 56.37, target 58.84; now 58.02"
+  },
+  {
+   "time": "15:50",
+   "ticker": "KO",
+   "side": "SELL",
+   "quantity": 241,
+   "price": 94.88,
+   "fx": 0.8653799891471863,
+   "reason": "Day's end: sold before the close, a day trader holds nothing overnight",
+   "live": true,
+   "pnl_chf": -57.68,
+   "check": "Bought at 95.11 (11:35); stop 94.58, target 96.17; now 94.88"
+  },
+  {
+   "time": "15:50",
+   "ticker": "NKE",
+   "side": "SELL",
+   "quantity": 681,
+   "price": 33.7,
+   "fx": 0.8653799891471863,
+   "reason": "Day's end: sold before the close, a day trader holds nothing overnight",
+   "live": true,
+   "pnl_chf": 13.65,
+   "check": "Bought at 33.67 (10:15); stop 33.24, target 34.52; now 33.70"
   }
  ],
- "checks": 34,
- "last_check": "2026-12-28T17:45:52.608363+00:00",
- "finished": false,
+ "checks": 71,
+ "last_check": "2026-12-28T20:50:52.651892+00:00",
+ "finished": true,
  "notes": []
 }
