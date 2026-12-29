@@ -204,29 +204,14 @@
    51.41
   ]
  },
- "held": {
-  "CSCO": {
-   "quantity": 170,
-   "entry": 134.38,
-   "stop": 132.9925,
-   "target": 137.155,
-   "time": "10:05"
-  },
-  "VZ": {
-   "quantity": 446,
-   "entry": 51.43,
-   "stop": 51.285,
-   "target": 51.72,
-   "time": "10:05"
-  }
- },
+ "held": {},
  "traded": [
   "CSCO",
   "CVX",
   "XOM",
   "VZ"
  ],
- "realized_chf": -288.8958541682914,
+ "realized_chf": -121.50560696982211,
  "fills": [
   {
    "time": "10:05",
@@ -331,10 +316,34 @@
    "live": true,
    "pnl_chf": -129.62,
    "check": "Bought at 163.26 (10:05); stop 162.50, target 164.77; now 162.49"
+  },
+  {
+   "time": "15:50",
+   "ticker": "CSCO",
+   "side": "SELL",
+   "quantity": 170,
+   "price": 135.14,
+   "fx": 0.8684599995613098,
+   "reason": "Day's end: sold before the close, a day trader holds nothing overnight",
+   "live": true,
+   "pnl_chf": 124.24,
+   "check": "Bought at 134.38 (10:05); stop 132.99, target 137.16; now 135.14"
+  },
+  {
+   "time": "15:50",
+   "ticker": "VZ",
+   "side": "SELL",
+   "quantity": 446,
+   "price": 51.51,
+   "fx": 0.8684599995613098,
+   "reason": "Day's end: sold before the close, a day trader holds nothing overnight",
+   "live": true,
+   "pnl_chf": 43.15,
+   "check": "Bought at 51.43 (10:05); stop 51.28, target 51.72; now 51.51"
   }
  ],
- "checks": 34,
- "last_check": "2026-12-29T17:45:52.584625+00:00",
- "finished": false,
+ "checks": 71,
+ "last_check": "2026-12-29T20:50:52.624582+00:00",
+ "finished": true,
  "notes": []
 }
