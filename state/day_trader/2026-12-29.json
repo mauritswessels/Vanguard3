@@ -1,0 +1,340 @@
+{
+ "day": "2026-12-29",
+ "equity": 99463.6,
+ "source": "live",
+ "ranges": {
+  "AAPL": [
+   343.52,
+   345.18
+  ],
+  "MSFT": [
+   461.415,
+   465.3
+  ],
+  "NVDA": [
+   141.075,
+   143.1506
+  ],
+  "GOOGL": [
+   287.7605,
+   290.4
+  ],
+  "AMZN": [
+   272.91,
+   274.63
+  ],
+  "META": [
+   722.91,
+   727.45
+  ],
+  "AVGO": [
+   399.14,
+   405.38
+  ],
+  "TSLA": [
+   384.07,
+   389.6
+  ],
+  "ORCL": [
+   116.8,
+   118.97
+  ],
+  "ADBE": [
+   204.84,
+   208.03
+  ],
+  "CRM": [
+   155.5985,
+   158.19
+  ],
+  "AMD": [
+   474.5,
+   483.75
+  ],
+  "CSCO": [
+   131.645,
+   134.34
+  ],
+  "INTC": [
+   57.37,
+   58.21
+  ],
+  "QCOM": [
+   162.45,
+   164.04
+  ],
+  "TXN": [
+   290.65,
+   294.31
+  ],
+  "IBM": [
+   281.54,
+   285.1999
+  ],
+  "NFLX": [
+   64.0,
+   64.73020000000001
+  ],
+  "DIS": [
+   134.88,
+   135.73
+  ],
+  "BRK-B": [
+   589.1,
+   590.61
+  ],
+  "JPM": [
+   310.96,
+   311.96
+  ],
+  "V": [
+   446.44,
+   447.74
+  ],
+  "MA": [
+   682.3301,
+   684.68
+  ],
+  "BAC": [
+   47.18,
+   47.326
+  ],
+  "GS": [
+   817.0,
+   820.55
+  ],
+  "UNH": [
+   354.49,
+   356.075
+  ],
+  "LLY": [
+   1338.61,
+   1351.965
+  ],
+  "JNJ": [
+   257.77,
+   259.49
+  ],
+  "ABBV": [
+   292.0901,
+   294.5
+  ],
+  "MRK": [
+   137.5,
+   138.275
+  ],
+  "PFE": [
+   26.57,
+   26.715
+  ],
+  "TMO": [
+   723.28,
+   726.8105
+  ],
+  "ABT": [
+   106.85,
+   107.44
+  ],
+  "PG": [
+   174.24,
+   175.16
+  ],
+  "KO": [
+   94.19,
+   94.76
+  ],
+  "PEP": [
+   140.76,
+   141.365
+  ],
+  "WMT": [
+   123.81,
+   124.625
+  ],
+  "COST": [
+   1050.025,
+   1054.6139
+  ],
+  "HD": [
+   329.91,
+   332.7
+  ],
+  "MCD": [
+   286.9,
+   289.724
+  ],
+  "NKE": [
+   33.535,
+   34.045
+  ],
+  "XOM": [
+   161.891,
+   163.115
+  ],
+  "CVX": [
+   213.86,
+   215.37
+  ],
+  "CAT": [
+   584.35,
+   587.0
+  ],
+  "GE": [
+   356.9082,
+   358.74
+  ],
+  "HON": [
+   234.12,
+   236.91
+  ],
+  "BA": [
+   161.3,
+   162.78
+  ],
+  "LIN": [
+   509.84,
+   512.4799
+  ],
+  "T": [
+   24.345,
+   24.51
+  ],
+  "VZ": [
+   51.16,
+   51.41
+  ]
+ },
+ "held": {
+  "CSCO": {
+   "quantity": 170,
+   "entry": 134.38,
+   "stop": 132.9925,
+   "target": 137.155,
+   "time": "10:05"
+  },
+  "VZ": {
+   "quantity": 446,
+   "entry": 51.43,
+   "stop": 51.285,
+   "target": 51.72,
+   "time": "10:05"
+  }
+ },
+ "traded": [
+  "CSCO",
+  "CVX",
+  "XOM",
+  "VZ"
+ ],
+ "realized_chf": -288.8958541682914,
+ "fills": [
+  {
+   "time": "10:05",
+   "ticker": "CSCO",
+   "side": "BUY",
+   "quantity": 170,
+   "price": 134.38,
+   "fx": 0.8665400147438049,
+   "reason": "Breakout: 134.38 is above the opening range (131.65 to 134.34), the share is up +1.6% on the day and SPY is above its open",
+   "check": "Opening range 131.65 to 134.34; price 134.38 at 10:05 New York; stop 132.99, target 137.15",
+   "live": true,
+   "details": {
+    "range_low": 131.645,
+    "range_high": 134.34,
+    "stop": 132.9925,
+    "target": 137.155,
+    "day_move": 0.01649,
+    "spy_move": -0.00045,
+    "lead_on_spy": 0.01694
+   }
+  },
+  {
+   "time": "10:05",
+   "ticker": "CVX",
+   "side": "BUY",
+   "quantity": 106,
+   "price": 215.67,
+   "fx": 0.8665400147438049,
+   "reason": "Breakout: 215.67 is above the opening range (213.86 to 215.37), the share is up +1.2% on the day and SPY is above its open",
+   "check": "Opening range 213.86 to 215.37; price 215.67 at 10:05 New York; stop 214.62, target 217.78",
+   "live": true,
+   "details": {
+    "range_low": 213.86,
+    "range_high": 215.37,
+    "stop": 214.615,
+    "target": 217.78,
+    "day_move": 0.01154,
+    "spy_move": -0.00045,
+    "lead_on_spy": 0.01198
+   }
+  },
+  {
+   "time": "10:05",
+   "ticker": "XOM",
+   "side": "BUY",
+   "quantity": 140,
+   "price": 163.26,
+   "fx": 0.8665400147438049,
+   "reason": "Breakout: 163.26 is above the opening range (161.89 to 163.12), the share is up +1.2% on the day and SPY is above its open",
+   "check": "Opening range 161.89 to 163.12; price 163.26 at 10:05 New York; stop 162.50, target 164.77",
+   "live": true,
+   "details": {
+    "range_low": 161.891,
+    "range_high": 163.115,
+    "stop": 162.503,
+    "target": 164.774,
+    "day_move": 0.01152,
+    "spy_move": -0.00045,
+    "lead_on_spy": 0.01197
+   }
+  },
+  {
+   "time": "10:05",
+   "ticker": "VZ",
+   "side": "BUY",
+   "quantity": 446,
+   "price": 51.43,
+   "fx": 0.8665400147438049,
+   "reason": "Breakout: 51.43 is above the opening range (51.16 to 51.41), the share is up +0.2% on the day and SPY is above its open",
+   "check": "Opening range 51.16 to 51.41; price 51.43 at 10:05 New York; stop 51.28, target 51.72",
+   "live": true,
+   "details": {
+    "range_low": 51.16,
+    "range_high": 51.41,
+    "stop": 51.285,
+    "target": 51.72,
+    "day_move": 0.00195,
+    "spy_move": -0.00045,
+    "lead_on_spy": 0.00239
+   }
+  },
+  {
+   "time": "11:00",
+   "ticker": "CVX",
+   "side": "SELL",
+   "quantity": 106,
+   "price": 214.33,
+   "fx": 0.8663399815559387,
+   "reason": "Stop: fell to 214.33, at or under the stop at 214.62 (the middle of the opening range)",
+   "live": true,
+   "pnl_chf": -159.27,
+   "check": "Bought at 215.67 (10:05); stop 214.62, target 217.78; now 214.33"
+  },
+  {
+   "time": "11:00",
+   "ticker": "XOM",
+   "side": "SELL",
+   "quantity": 140,
+   "price": 162.49,
+   "fx": 0.8663399815559387,
+   "reason": "Stop: fell to 162.49, at or under the stop at 162.50 (the middle of the opening range)",
+   "live": true,
+   "pnl_chf": -129.62,
+   "check": "Bought at 163.26 (10:05); stop 162.50, target 164.77; now 162.49"
+  }
+ ],
+ "checks": 34,
+ "last_check": "2026-12-29T17:45:52.584625+00:00",
+ "finished": false,
+ "notes": []
+}
