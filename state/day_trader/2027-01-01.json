@@ -7,12 +7,13 @@
  "traded": [],
  "realized_chf": 0.0,
  "fills": [],
- "checks": 5,
- "last_check": "2027-01-01T15:20:00+00:00",
+ "checks": 69,
+ "last_check": "2027-01-01T20:40:00+00:00",
  "finished": false,
  "notes": [
   "No live prices from 10:25 on: the live run stopped",
   "Started late: the checks until 10:20 were caught up on 5-minute prices",
-  "No live prices from 10:50 on: the live run stopped"
+  "No live prices from 10:50 on: the live run stopped",
+  "Started late: the checks until 15:40 were caught up on 5-minute prices"
  ]
 }
