@@ -2,7 +2,7 @@
 # requirements-ibkr.txt pins the exact versions (and their file hashes)
 # that are installed; rebuild it from this file as the README says
 # ("Updating the pinned packages").
-ib_async>=2.1
+ib_async>=3.1.0
 certifi
 # Draws the race chart sent to Telegram (telegram_chart.py).
 matplotlib
